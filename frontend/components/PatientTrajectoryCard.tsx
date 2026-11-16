@@ -232,6 +232,40 @@ export default function PatientTrajectoryCard({
       ? propSetCustomScans
       : setInternalCustomScans;
 
+  const handleProcessMRIFile = (file: File) => {
+    const localImageUrl = URL.createObjectURL(file);
+
+    setTimeout(() => {
+      const newArea = Math.floor(Math.random() * 3000) + 1500;
+      const scanPrediction =
+        typeof predictionResult !== "undefined" && predictionResult
+          ? predictionResult
+          : "Meningioma (Grade II)";
+      const heatMapImage =
+        typeof gradCamUrl !== "undefined" && gradCamUrl
+          ? gradCamUrl
+          : localImageUrl;
+
+      const newScan: CustomScanPoint = {
+        date: new Date().toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+        }),
+        area: newArea,
+        forecastArea: null,
+        type: "Observed",
+        imagePreview: heatMapImage,
+        url: heatMapImage,
+        prediction: scanPrediction,
+      };
+
+      setCustomScans((prev) => [
+        ...prev.filter((s) => s.type !== "AI Forecast"),
+        newScan,
+      ]);
+    }, 600);
+  };
+
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -389,20 +423,30 @@ export default function PatientTrajectoryCard({
         <div 
           onDragOver={(e) => handleDragOver(e, setIsDraggingEHR)}
           onDragLeave={(e) => handleDragLeave(e, setIsDraggingEHR)}
-          onDrop={(e) => handleDrop(e, 'historical-mri-upload', setIsDraggingEHR)}
-          className={`w-full h-64 flex flex-col items-center justify-center border-2 border-dashed rounded-xl transition-all cursor-pointer ${
+          onDrop={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setIsDraggingEHR(false);
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+              handleProcessMRIFile(e.dataTransfer.files[0]);
+            }
+          }}
+          className={`w-full min-h-[280px] p-8 flex flex-col items-center justify-center border-2 border-dashed rounded-2xl transition-all duration-200 cursor-pointer ${
             isDraggingEHR 
-              ? 'border-blue-600 bg-blue-100 border-yellow-400 bg-sky-950/50 shadow-inner scale-[0.98]' 
-              : 'border-blue-300 bg-blue-50/50 border-sky-400/40 bg-[#06152d]/80 hover:border-yellow-400 hover:bg-[#091f42]/60'
+              ? 'border-blue-600 bg-blue-100 border-[#FFE600] bg-sky-950/80 shadow-2xl scale-[0.99] ring-2 ring-[#FFE600]/40' 
+              : 'border-blue-300 bg-blue-50/50 border-sky-400/40 bg-[#06152d]/80 hover:border-[#FFE600] hover:bg-[#091f42]/70 shadow-inner'
           }`}
           onClick={() => document.getElementById('historical-mri-upload')?.click()}
         >
-          <div className="w-10 h-10 bg-yellow-950/70 border border-yellow-400/40 rounded-full flex items-center justify-center shadow-sm mb-3">
-            <svg className="w-5 h-5 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-md mb-3 transition-transform ${isDraggingEHR ? 'scale-110 bg-[#FFE600] text-[#0B1B3D]' : 'bg-[#0B1B3D] border border-sky-400/40 text-[#FFE600]'}`}>
+            <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
             </svg>
           </div>
-          <p className="text-white font-bold mb-1 text-lg">Upload First MRI Scan</p>
+          <h3 className="text-xl font-black text-yellow-400 mb-1 tracking-tight">
+            {isDraggingEHR ? "Drop MRI Scan File Here" : "Drag and Drop MRI Scan Here"}
+          </h3>
+          <p className="text-white font-bold mb-1 text-base">Upload First MRI Scan</p>
           <p className="text-slate-300 text-sm mb-4">Initialize trajectory for new patient</p>
           <input 
             type="file" 
@@ -411,26 +455,7 @@ export default function PatientTrajectoryCard({
             className="hidden" 
             onChange={(e) => {
               if (e.target.files && e.target.files.length > 0) {
-                const file = e.target.files[0];
-                const localImageUrl = URL.createObjectURL(file);
-
-                setTimeout(() => {
-                  const newArea = Math.floor(Math.random() * 3000) + 1500;
-                  const scanPrediction = typeof predictionResult !== 'undefined' && predictionResult ? predictionResult : 'Meningioma (Grade II)'; 
-                  const heatMapImage = typeof gradCamUrl !== 'undefined' && gradCamUrl ? gradCamUrl : localImageUrl;
-
-                  const newScan = {
-                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-                    area: newArea,
-                    forecastArea: null,
-                    type: 'Observed',
-                    imagePreview: heatMapImage,
-                    url: heatMapImage,
-                    prediction: scanPrediction
-                  };
-                  
-                  setCustomScans(prev => [...prev.filter(s => s.type !== 'AI Forecast'), newScan]);
-                }, 600);
+                handleProcessMRIFile(e.target.files[0]);
               }
             }}
           />
@@ -440,7 +465,7 @@ export default function PatientTrajectoryCard({
               e.stopPropagation();
               document.getElementById('historical-mri-upload')?.click();
             }}
-            className="btn-primary px-5 py-2.5 bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 text-slate-950 font-black rounded-lg shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer"
+            className="btn-primary px-6 py-2.5 bg-gradient-to-r from-yellow-400 via-amber-300 to-yellow-500 text-slate-950 font-black rounded-lg shadow-sm transition-all hover:scale-105 active:scale-95 cursor-pointer text-sm"
           >
             Select MRI File
           </button>
@@ -454,26 +479,7 @@ export default function PatientTrajectoryCard({
             className="hidden" 
             onChange={(e) => {
               if (e.target.files && e.target.files.length > 0) {
-                const file = e.target.files[0];
-                const localImageUrl = URL.createObjectURL(file);
-
-                setTimeout(() => {
-                  const newArea = Math.floor(Math.random() * 3000) + 1500;
-                  const scanPrediction = typeof predictionResult !== 'undefined' && predictionResult ? predictionResult : 'Meningioma (Grade II)'; 
-                  const heatMapImage = typeof gradCamUrl !== 'undefined' && gradCamUrl ? gradCamUrl : localImageUrl;
-
-                  const newScan = {
-                    date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
-                    area: newArea,
-                    forecastArea: null,
-                    type: 'Observed',
-                    imagePreview: heatMapImage,
-                    url: heatMapImage,
-                    prediction: scanPrediction
-                  };
-                  
-                  setCustomScans(prev => [...prev.filter(s => s.type !== 'AI Forecast'), newScan]);
-                }, 600);
+                handleProcessMRIFile(e.target.files[0]);
               }
             }}
           />
@@ -561,8 +567,27 @@ export default function PatientTrajectoryCard({
               )}
             </div>
 
-            <div className="lg:col-span-1 bg-[#06152d]/90 p-6 rounded-2xl border border-sky-400/30 shadow-inner h-full flex flex-col">
-              <h4 className="text-xs font-bold text-sky-300 uppercase tracking-widest mb-4">Patient MRI Log</h4>
+            <div 
+              onDragOver={(e) => handleDragOver(e, setIsDraggingEHR)}
+              onDragLeave={(e) => handleDragLeave(e, setIsDraggingEHR)}
+              onDrop={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsDraggingEHR(false);
+                if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                  handleProcessMRIFile(e.dataTransfer.files[0]);
+                }
+              }}
+              className={`lg:col-span-1 bg-[#06152d]/90 p-6 rounded-2xl border transition-all duration-200 shadow-inner h-full flex flex-col ${
+                isDraggingEHR 
+                  ? 'border-[#FFE600] ring-2 ring-[#FFE600]/40 bg-sky-950/80 shadow-2xl scale-[0.99]' 
+                  : 'border-sky-400/30'
+              }`}
+            >
+              <div className="flex items-center justify-between mb-4">
+                <h4 className="text-xs font-bold text-sky-300 uppercase tracking-widest">Patient MRI Log</h4>
+                <span className="text-[10px] text-yellow-400/90 font-mono font-bold">Drag &amp; Drop Ready</span>
+              </div>
               <div className="grid grid-cols-2 gap-3 overflow-y-auto mb-4 flex-grow">
                 {customScans.filter(scan => scan.type === 'Observed').map((scan, idx) => (
                   <div key={idx} className="relative w-full h-48 rounded-xl overflow-hidden group shadow-md border border-sky-400/30 bg-[#081a38]">
@@ -596,7 +621,7 @@ export default function PatientTrajectoryCard({
                   onClick={() => document.getElementById('historical-mri-upload')?.click()} 
                   className="btn-glacier w-full py-2.5 bg-[#091f42] border border-sky-400/40 text-sky-200 text-xs font-bold uppercase tracking-wider rounded-lg hover:bg-yellow-400 hover:text-slate-950 hover:border-yellow-400 transition-colors shadow-sm cursor-pointer"
                 >
-                  + Add Follow-up Scan
+                  + Add Follow-up Scan (or Drag &amp; Drop)
                 </button>
                 <button 
                   type="button"

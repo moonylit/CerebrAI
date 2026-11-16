@@ -186,6 +186,45 @@ describe("PatientTrajectoryCard Component", () => {
     vi.useRealTimers();
   });
 
+  it("handles drag and drop of MRI scan directly into custom patient dropzone", () => {
+    vi.useFakeTimers();
+    const setScansMock = vi.fn();
+    render(
+      <PatientTrajectoryCard
+        activePatient="Custom"
+        customScans={[]}
+        setCustomScans={setScansMock}
+      />
+    );
+
+    const dropzone = screen.getByText("Upload First MRI Scan").closest("div");
+    expect(dropzone).toBeInTheDocument();
+
+    const testFile = new File(["dummy dropped content"], "dropped_brain_scan.png", {
+      type: "image/png",
+    });
+
+    fireEvent.dragOver(dropzone!);
+    expect(dropzone?.className).toContain("border-[#FFE600]");
+
+    fireEvent.drop(dropzone!, {
+      dataTransfer: {
+        files: [testFile],
+      },
+    });
+
+    vi.advanceTimersByTime(650);
+
+    expect(setScansMock).toHaveBeenCalledTimes(1);
+    const updater = setScansMock.mock.calls[0][0];
+    const updatedState = updater([]);
+    expect(updatedState).toHaveLength(1);
+    expect(updatedState[0].area).toBeGreaterThanOrEqual(1500);
+    expect(updatedState[0].type).toBe("Observed");
+
+    vi.useRealTimers();
+  });
+
   it("renders dynamic Recharts graph, Patient MRI Log gallery with images and predictions, follow-up button, and triggers stitched trajectory prediction for Custom patient with scans", () => {
     const mockScans = [
       {
