@@ -120,7 +120,7 @@ export default function UploadCard({
     Array<{ id: number; name: string; tag: string; time: string; dist?: string }>
   >([]);
 
-  // 🚀 GUARANTEED SERPAPI HIT VIA PROXY
+  // GUARANTEED SERPAPI HIT VIA PROXY
   const triggerSerpApiAgents = async (city: string = "Jaipur") => {
     try {
       const apiKey =
@@ -159,7 +159,7 @@ export default function UploadCard({
   const handleDetectLocation = () => {
     setLocationStatus("detecting");
 
-    // 🚀 Trigger SerpApi agents immediately when button is clicked
+    // Trigger SerpApi agents immediately when button is clicked
     triggerSerpApiAgents("Jaipur");
 
     if (typeof navigator !== "undefined" && "geolocation" in navigator) {
@@ -274,7 +274,7 @@ export default function UploadCard({
           name: hospital.title,
           tag: hospital.address || `${city} • Medical Center`,
           // Using rating for the UI tag if ETA isn't available in standard maps search
-          time: hospital.rating ? `⭐ ${hospital.rating} (${hospital.reviews || 0} reviews)` : "Live Routing...",
+          time: hospital.rating ? `Rating: ${hospital.rating} (${hospital.reviews || 0} reviews)` : "Live Routing...",
           dist: "View Map",
         }));
 
@@ -347,7 +347,7 @@ export default function UploadCard({
   }
 
   async function handleUpload() {
-    // 🚀 SCHOLAR AGENT - DELAYED BACKGROUND FETCH TO AVOID PROXY LIMIT
+    // SCHOLAR AGENT - DELAYED BACKGROUND FETCH TO AVOID PROXY LIMIT
     setTimeout(() => {
       const apiKey =
         process.env.NEXT_PUBLIC_SERPAPI_KEY ||
@@ -383,7 +383,7 @@ export default function UploadCard({
       setIsAnalyzing(true);
       setLoadingText("Initializing neural pipeline...");
 
-      // 🚀 TRIGGER SERPAPI RESEARCH AGENT IN BACKGROUND
+      // TRIGGER SERPAPI RESEARCH AGENT IN BACKGROUND
       // We pass a mock classification (e.g., Glioblastoma) to ensure the API gets hit
       fetchClinicalResources("Glioblastoma Multiforme");
 
@@ -429,78 +429,65 @@ export default function UploadCard({
   }
 
   return (
-    <section id="upload" className="w-full">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 w-full max-w-7xl mx-auto my-12 px-4">
-        {/* Left Column (Upload Card) */}
-        <div className="bg-white p-8 md:p-12 rounded-[2rem] border border-slate-200 shadow-sm flex flex-col h-full">
+    <section id="upload" className="w-full relative z-10">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 w-full max-w-[1920px] mx-auto my-10 px-6 sm:px-12 lg:px-16">
+        {/* Left Column (Upload Card - Minimal Glacier) */}
+        <div className="p-8 sm:p-12 rounded-3xl border-2 border-sky-100 bg-white flex flex-col justify-between text-[#0B1B3D] shadow-xl shadow-sky-950/5">
           <div>
-            <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
-              <div className="flex items-center gap-3">
-                <svg className="w-8 h-8 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <div className="flex items-center gap-4 mb-6">
+              <div className="p-3 rounded-2xl bg-[#0B1B3D] text-[#FFE600] shadow-sm">
+                <svg className="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                 </svg>
-                <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">Upload MRI Scan</h2>
               </div>
-              
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-50/50 rounded-full border border-blue-200">
-                <svg className="w-3.5 h-3.5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}><path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" /></svg>
-                <span className="text-[10px] font-bold text-slate-500 tracking-wider uppercase">Track 01</span>
-                <span className="text-slate-300 font-light">/</span>
-                <span className="text-[10px] font-black text-blue-600 tracking-widest uppercase">SerpApi Decision Agent</span>
-              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1B3D] tracking-tight">Upload MRI Scan</h2>
             </div>
             
-            <p className="text-slate-600 font-medium text-[15px] leading-relaxed mb-8 max-w-3xl">
-              Upload a patient's axial brain MRI (T1, T2, or FLAIR in WebP, JPG, PNG or any image format, up to 10MB) for neural tumor classification, AI Grad-CAM localization, and automated referral routing.
+            <p className="text-[#0B1B3D]/80 font-medium text-base sm:text-lg leading-relaxed mb-8 max-w-4xl">
+              Upload a patient&apos;s axial brain MRI (T1, T2, or FLAIR in WebP, JPG, PNG or any image format, up to 10MB) for neural tumor classification, AI Grad-CAM localization, and automated referral routing.
             </p>
 
-            {/* Upgraded Drag-and-Drop Area */}
+            {/* Drag-and-Drop Area - Extra Large Target */}
             <div 
               onDragOver={(e) => handleDragOver(e, setIsDraggingMain)}
               onDragLeave={(e) => handleDragLeave(e, setIsDraggingMain)}
               onDrop={(e) => handleDrop(e, 'main-mri-upload', setIsDraggingMain)}
-              className={`relative w-full rounded-2xl border-2 border-dashed transition-all duration-300 flex flex-col items-center justify-center py-12 px-6 group cursor-pointer shadow-sm ${
+              className={`relative w-full rounded-3xl border-2 border-dashed transition-all duration-200 flex flex-col items-center justify-center min-h-[460px] py-16 px-8 group cursor-pointer ${
                 isDraggingMain
-                  ? 'border-blue-600 bg-blue-100 shadow-inner'
-                  : 'border-indigo-300 bg-gradient-to-b from-blue-50/50 to-indigo-50/30 hover:bg-blue-50 hover:border-blue-400'
+                  ? 'border-blue-600 bg-blue-100 border-yellow-400 bg-sky-100/60'
+                  : 'border-indigo-300 from-blue-50/50 border-sky-300 bg-[#F4F9FF] hover:border-yellow-400 hover:bg-[#EBF4FE]'
               }`}
             >
               {/* Custom Icon Stack */}
               <div className="relative mb-6 pointer-events-none">
-                {/* Outer glowing ring */}
-                <div className="absolute inset-0 bg-blue-400 blur-xl opacity-20 rounded-full group-hover:opacity-40 transition-opacity"></div>
-
                 {/* Main MRI Icon Container */}
-                <div className="relative w-[72px] h-[72px] bg-gradient-to-br from-slate-700 to-slate-900 rounded-2xl border-4 border-white shadow-md flex items-center justify-center overflow-hidden">
-                  {/* Subtle grid lines */}
-                  <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '10px 10px' }}></div>
-                  {/* Brain outline SVG */}
-                  <svg className="w-10 h-10 text-blue-300 relative z-10 opacity-80" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+                <div className="relative w-24 h-24 bg-[#0B1B3D] rounded-2xl flex items-center justify-center overflow-hidden shadow-lg">
+                  <svg className="w-12 h-12 text-[#FFE600] relative z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
                   </svg>
                 </div>
 
                 {/* Overlapping Action Badge */}
-                <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-blue-600 text-white rounded-full border-2 border-white flex items-center justify-center shadow-sm z-20 group-hover:bg-blue-700 group-hover:scale-110 transition-transform">
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <div className="absolute -bottom-2 -right-2 w-9 h-9 bg-[#FFE600] text-[#0B1B3D] rounded-full flex items-center justify-center font-black z-20 shadow-md">
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                   </svg>
                 </div>
               </div>
 
               {/* Text & Button */}
-              <h3 className="text-xl font-bold text-slate-900 mb-1 text-center pointer-events-none">Drag and drop neuroimaging files here</h3>
-              <p className="text-slate-500 font-medium mb-6 text-center pointer-events-none">or browse your local directory</p>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#0B1B3D] mb-2 text-center pointer-events-none">Drag and drop neuroimaging files here</h3>
+              <p className="text-[#0B1B3D]/70 text-lg sm:text-xl font-semibold mb-8 text-center pointer-events-none">or browse your local directory</p>
 
               <button 
                 type="button"
                 onClick={() => (document.getElementById("main-mri-upload") || document.getElementById("mri-upload-input"))?.click()}
-                className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold uppercase tracking-wider rounded-lg shadow-lg shadow-blue-600/30 transition-all active:scale-95 z-10 pointer-events-auto cursor-pointer"
+                className="btn-primary px-12 py-5 text-[#0B1B3D] text-base sm:text-lg font-black uppercase tracking-wider rounded-full shadow-lg transition-all active:scale-95 z-10 pointer-events-auto cursor-pointer"
               >
                 Choose File
               </button>
 
-              <div className="mt-6 text-[11px] font-mono font-medium text-slate-400 tracking-wider pointer-events-none">
+              <div className="mt-8 text-xs sm:text-sm font-mono font-bold text-[#0B1B3D]/60 tracking-wider pointer-events-none">
                 Supported formats: JPEG, PNG, WebP &amp; All Images • Max size: 10 MB
               </div>
 
@@ -517,51 +504,62 @@ export default function UploadCard({
 
           {/* Error Notification Banner */}
           {errorMessage && (
-            <div className="flex items-start gap-3 rounded-2xl border-2 border-rose-300 bg-rose-50/90 p-4 text-rose-800 shadow-md mt-6">
-              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" />
-              <div className="flex-1 text-sm sm:text-base">
-                <strong className="block font-bold text-rose-900">
+            <div className="flex items-start gap-3 rounded-2xl border border-rose-500/40 bg-rose-950/60 p-5 text-rose-200 shadow-md mt-6">
+              <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-rose-400" />
+              <div className="flex-1 text-base sm:text-lg">
+                <strong className="block font-bold text-rose-100">
                   Action Required
                 </strong>
-                <span className="text-rose-800">{errorMessage}</span>
+                <span className="text-rose-200">{errorMessage}</span>
               </div>
               <button
                 onClick={() => setErrorMessage(null)}
                 aria-label="Dismiss error"
-                className="rounded-xl p-1 text-rose-500 hover:bg-rose-100 hover:text-rose-700 transition"
+                className="rounded-xl p-1.5 text-rose-400 hover:bg-rose-900/40 hover:text-rose-200 transition"
               >
-                <X className="h-5 w-5" />
+                <X className="h-6 w-6" />
               </button>
             </div>
           )}
 
-          {/* Selected Image Preview & Action Button */}
+          {/* Selected Image Preview */}
           {preview && (
-            <div className="rounded-2xl border border-white/60 bg-white/60 backdrop-blur-md p-5 shadow-inner mt-6">
-              <div className="flex items-center justify-between mb-3 border-b border-blue-200/60 pb-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-wider text-slate-700">
+            <div className="rounded-3xl border-2 border-sky-200 bg-[#F4F9FF] p-6 mt-8">
+              <div className="flex items-center justify-between mb-4 border-b border-sky-200 pb-3">
+                <span className="text-sm font-mono font-bold uppercase tracking-wider text-[#0B1B3D]/80">
                   Selected Scan
                 </span>
-                <span className="font-mono text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2.5 py-0.5 rounded-full">
+                <span className="font-mono text-xs sm:text-sm font-black text-[#0B1B3D] bg-[#FFE600] px-4 py-1 rounded-full shadow-xs">
                   Ready for Analysis
                 </span>
               </div>
 
               <div className="flex flex-col items-center">
-                <div className="relative overflow-hidden rounded-xl border border-slate-300 bg-black/90 p-2 shadow-sm">
+                {/* Image Container */}
+                <div className="relative overflow-hidden rounded-2xl border-2 border-slate-900 bg-black p-3 w-full flex items-center justify-center">
                   <img
                     src={preview}
                     alt="MRI Preview"
-                    className="max-h-[220px] rounded-lg object-contain mx-auto"
+                    className="max-h-[380px] rounded-xl object-contain mx-auto"
                   />
+
+                  {/* Clean Loading State */}
+                  {(loading || isAnalyzing) && (
+                    <div className="absolute inset-0 bg-[#0B1B3D]/90 flex flex-col items-center justify-center p-6 rounded-xl z-20">
+                      <div className="w-12 h-12 border-4 border-[#FFE600] border-t-transparent rounded-full animate-spin mb-3" />
+                      <span className="font-mono text-sm sm:text-base font-bold text-[#FFE600] uppercase tracking-wider">
+                        AI Scanning &bull; Grad-CAM Extraction
+                      </span>
+                    </div>
+                  )}
                 </div>
 
-                <div className="mt-3 inline-flex items-center gap-2 rounded-lg bg-white px-3 py-1 font-mono text-xs text-slate-700 border border-slate-200 shadow-2xs">
-                  <span className="font-bold text-slate-900 truncate max-w-[150px]">
+                <div className="mt-4 inline-flex items-center gap-3 rounded-full bg-white px-5 py-2 font-mono text-sm text-[#0B1B3D] border border-sky-200 shadow-sm">
+                  <span className="font-bold text-[#0B1B3D] truncate max-w-[220px]">
                     {selectedImage?.name}
                   </span>
-                  <span className="text-slate-300">•</span>
-                  <span className="text-slate-600">
+                  <span className="text-slate-400">•</span>
+                  <span className="text-[#0284C7] font-bold">
                     {((selectedImage?.size || 0) / 1024).toFixed(1)} KB
                   </span>
                 </div>
@@ -569,16 +567,16 @@ export default function UploadCard({
                 <button
                   onClick={handleUpload}
                   disabled={loading}
-                  className="btn-primary mt-5 w-full inline-flex items-center justify-center gap-3 px-6 py-4 text-lg font-bold rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-700 hover:to-indigo-800 text-white shadow-lg shadow-blue-600/25 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="btn-primary mt-6 w-full inline-flex items-center justify-center gap-3 px-8 py-5 text-lg font-black rounded-full text-[#0B1B3D] transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer shadow-xl"
                 >
                   {loading ? (
                     <>
-                      <span className="inline-block h-5 w-5 animate-spin rounded-full border-3 border-white border-r-transparent" />
+                      <span className="inline-block h-5 w-5 animate-spin rounded-full border-3 border-[#0B1B3D] border-r-transparent" />
                       <span>Analyzing Brain MRI &amp; Querying SerpApi...</span>
                     </>
                   ) : (
                     <>
-                      <Sparkles className="h-5 w-5 text-cyan-200" />
+                      <Sparkles className="h-5 w-5 text-[#0B1B3D]" />
                       <span>Analyze MRI Scan</span>
                     </>
                   )}
@@ -588,34 +586,43 @@ export default function UploadCard({
           )}
         </div>
 
-        {/* Right Column (SerpApi Geographic Referral Routing) */}
-        <div className="w-full max-w-5xl mx-auto bg-white p-8 md:p-12 rounded-[2rem] border border-slate-200 shadow-sm flex flex-col h-full">
+        {/* Right Column (SerpApi Geographic Referral Routing - Halden Style) */}
+        <div className="p-8 sm:p-12 rounded-3xl border-2 border-sky-100 bg-white flex flex-col justify-between h-full text-[#0B1B3D] shadow-xl shadow-sky-950/5">
           {/* Heading Section */}
-          <div className="mb-6">
-            <div className="flex items-center gap-3 mb-2">
-              <svg className="w-8 h-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>
-              <h2 className="text-3xl font-extrabold text-slate-900 tracking-tight">Geographic Referral Routing</h2>
+          <div className="mb-8">
+            <div className="flex items-center gap-4 mb-3">
+              <div className="p-3.5 rounded-2xl bg-[#0B1B3D] text-[#FFE600] shadow-md">
+                <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                </svg>
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1B3D] tracking-tight">Geographic Referral Routing</h2>
             </div>
-            <p className="text-slate-600 font-medium text-lg">
+            <p className="text-[#0B1B3D]/80 font-medium text-base sm:text-lg leading-relaxed max-w-4xl">
               Target metropolitan region for autonomous hospital geolocation and tertiary surgical center referral routing:
             </p>
           </div>
 
-          {/* The Interactive Dynamic Map */}
-          <div className="w-full h-[350px] bg-slate-200 rounded-t-2xl border-t border-x border-slate-200 overflow-hidden relative shadow-sm">
-            {/* IDLE STATE: Blurred overlay with Button */}
+          {/* Map Container - Extra Large Frame */}
+          <div className="w-full h-[480px] sm:h-[560px] bg-slate-100 rounded-t-2xl border-2 border-sky-200 overflow-hidden relative shadow-inner">
+            {/* IDLE STATE */}
             {locationStatus === "idle" && (
-              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-100/60 backdrop-blur-md">
-                <div className="p-4 bg-white rounded-full shadow-lg mb-4">
-                  <svg className="w-8 h-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+              <div className="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-950/92 p-8">
+                <div className="p-4 bg-sky-950/80 border-2 border-sky-500/30 rounded-full mb-4">
+                  <svg className="w-8 h-8 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
                 </div>
-                <h3 className="text-xl font-bold text-slate-800 mb-2">Location Authentication Required</h3>
-                <p className="text-sm text-slate-500 mb-6 max-w-sm text-center">Approve location access to query SerpApi for the nearest specialized neurotrauma centers.</p>
+                <h3 className="text-2xl font-black text-white mb-2 text-center">Location Authentication Required</h3>
+                <p className="text-sm sm:text-base text-slate-300 mb-6 max-w-md text-center">Approve location access to query SerpApi for the nearest specialized neurotrauma centers.</p>
                 <button 
                   onClick={handleDetectLocation}
-                  className="px-6 py-3 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition-all flex items-center gap-2 active:scale-95 cursor-pointer"
+                  className="btn-primary px-8 py-4 text-slate-950 text-base font-black rounded-2xl transition-all flex items-center gap-3 cursor-pointer shadow-xl"
                 >
-                  <svg className="w-5 h-5 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                  <svg className="w-5 h-5 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                  </svg>
                   Detect Facility Location
                 </button>
               </div>
@@ -623,13 +630,13 @@ export default function UploadCard({
 
             {/* LOADING STATE */}
             {locationStatus === "detecting" && (
-              <div className="absolute inset-0 bg-slate-900/10 backdrop-blur-sm z-20 flex flex-col items-center justify-center">
-                <div className="w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4 shadow-lg"></div>
-                <span className="text-sm font-bold text-slate-800 bg-white px-4 py-2 rounded-lg shadow-sm animate-pulse">Acquiring GPS Coordinates...</span>
+              <div className="absolute inset-0 bg-slate-950/92 z-20 flex flex-col items-center justify-center">
+                <div className="w-12 h-12 border-3 border-yellow-400 border-t-transparent rounded-full animate-spin mb-4"></div>
+                <span className="text-sm font-bold text-yellow-300 bg-slate-900 border border-slate-700 px-5 py-2 rounded-xl">Acquiring GPS Coordinates...</span>
               </div>
             )}
 
-            {/* Base Default Map (Visible slightly under blur, or fully visible when resolved) */}
+            {/* Base Default Map */}
             <iframe 
               title="Dynamic Hospital Map"
               width="100%" 
@@ -644,64 +651,61 @@ export default function UploadCard({
           </div>
 
           {/* The Routing List */}
-          <div className="w-full bg-white rounded-b-2xl border border-slate-200 shadow-sm overflow-hidden relative min-h-[160px]">
-            <div className="bg-slate-50 border-b border-slate-200 px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-              <div className="flex items-center gap-2">
-                <div className="relative flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
-                </div>
-                <h3 className="text-sm font-bold text-slate-800 uppercase tracking-wider">Nearest Specialized Centers</h3>
+          <div className="w-full bg-[#F4F9FF] rounded-b-2xl border-2 border-t-0 border-sky-200 min-h-[180px]">
+            <div className="bg-white border-b border-sky-200 px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="w-3 h-3 rounded-full bg-[#FFE600] border border-[#0B1B3D]"></span>
+                <h3 className="text-sm font-black text-[#0B1B3D] uppercase tracking-wider">Nearest Specialized Centers</h3>
               </div>
 
               {/* Dynamic Location Display */}
-              <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
-                <svg className="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                Routing from: <span className="text-slate-800 font-bold">{location}</span>
+              <span className="text-sm font-semibold text-[#0B1B3D] flex items-center gap-2">
+                <svg className="w-4 h-4 text-[#0284C7]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                Routing from: <span className="text-[#0B1B3D] font-black">{location}</span>
               </span>
             </div>
 
             {locationStatus === "idle" ? (
-              <div className="p-12 text-center text-slate-400 font-medium">
+              <div className="p-12 text-center text-[#0B1B3D]/70 font-semibold text-base">
                 Awaiting location data to compute optimal transfer routes...
               </div>
             ) : isQuerying ? (
               <div className="p-12 flex flex-col items-center justify-center">
-                <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-3"></div>
-                <span className="text-sm font-semibold text-slate-600 animate-pulse">
+                <div className="w-10 h-10 border-4 border-[#0284C7] border-t-transparent rounded-full animate-spin mb-4"></div>
+                <span className="text-base font-bold text-[#0284C7] animate-pulse">
                   Querying SerpApi for verified regional neuro-oncology centers...
                 </span>
               </div>
             ) : (
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-sky-200/80">
                 {hospitals.map((hospital) => (
                   <div
                     key={hospital.id}
-                    className="p-6 hover:bg-slate-50 transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
+                    className="p-6 sm:p-7 hover:bg-white transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
                   >
                     <div>
-                      <div className="flex items-center gap-2">
-                        <h4 className="text-lg font-bold text-slate-900">{hospital.name}</h4>
+                      <div className="flex items-center gap-3">
+                        <h4 className="text-lg sm:text-xl font-bold text-[#0B1B3D]">{hospital.name}</h4>
                         {hospital.dist && (
-                          <span className="text-xs font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded">
+                          <span className="text-xs font-bold text-[#0284C7] bg-sky-100 border border-sky-300 px-2.5 py-0.5 rounded-md">
                             {hospital.dist}
                           </span>
                         )}
                       </div>
-                      <p className="text-sm text-slate-500 mt-1">{hospital.tag}</p>
+                      <p className="text-sm sm:text-base text-[#0B1B3D]/70 mt-1">{hospital.tag}</p>
                       <div className="flex items-center gap-4 mt-3">
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100">
-                          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                        <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-lg">
+                          <svg className="w-4 h-4 text-emerald-700" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                           {hospital.time}
                         </span>
                       </div>
                     </div>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <button className="p-2.5 text-blue-600 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors border border-blue-200" title="Call Hospital">
+                    <div className="flex items-center gap-3 shrink-0">
+                      <button className="p-3 text-[#0B1B3D] bg-white hover:bg-sky-100 rounded-xl transition-colors border border-sky-200 shadow-xs cursor-pointer" title="Call Hospital">
                         <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                       </button>
-                      <a href={`https://maps.google.com/?q=${encodeURIComponent(hospital.name)}+${encodeURIComponent(location)}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-2.5 bg-slate-900 text-white text-sm font-bold rounded-lg hover:bg-slate-800 transition-colors shadow-md">
-                        <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                      <a href={`https://maps.google.com/?q=${encodeURIComponent(hospital.name)}+${encodeURIComponent(location)}`} target="_blank" rel="noreferrer" className="btn-primary flex items-center gap-2.5 px-6 py-3.5 text-[#0B1B3D] text-base font-black rounded-full transition-all shadow-md">
+                        <svg className="w-5 h-5 text-[#0B1B3D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                         Navigate
                       </a>
                     </div>
@@ -714,34 +718,34 @@ export default function UploadCard({
       </div>
 
       {/* Prediction Results Display */}
-      <div className="max-w-7xl mx-auto mt-10 px-4">
+      <div className="max-w-[1920px] w-full mx-auto mt-12 px-6 sm:px-12 lg:px-16">
         {isAnalyzing ? (
-          <div className="w-full max-w-2xl mx-auto mt-8 bg-slate-900 rounded-xl overflow-hidden shadow-2xl border border-slate-700 font-mono">
+          <div className="w-full max-w-4xl mx-auto mt-8 bg-slate-950 rounded-3xl overflow-hidden shadow-2xl border-2 border-cyan-500/40 font-mono">
             {/* Terminal Header */}
-            <div className="bg-slate-800 px-4 py-2 flex items-center gap-2 border-b border-slate-700">
-              <div className="flex gap-1.5">
-                <div className="w-3 h-3 rounded-full bg-red-500"></div>
-                <div className="w-3 h-3 rounded-full bg-amber-500"></div>
-                <div className="w-3 h-3 rounded-full bg-emerald-500"></div>
+            <div className="bg-slate-900 px-6 py-4 flex items-center gap-3 border-b border-cyan-500/20">
+              <div className="flex gap-2">
+                <div className="w-3.5 h-3.5 rounded-full bg-rose-500"></div>
+                <div className="w-3.5 h-3.5 rounded-full bg-amber-500"></div>
+                <div className="w-3.5 h-3.5 rounded-full bg-emerald-500"></div>
               </div>
-              <span className="text-slate-400 text-xs font-bold tracking-widest uppercase ml-2">CerebrAI Core</span>
+              <span className="text-cyan-400 text-sm font-bold tracking-widest uppercase ml-2">CerebrAI Core</span>
             </div>
 
             {/* Terminal Body */}
-            <div className="p-6 flex flex-col items-center justify-center min-h-[160px]">
+            <div className="p-12 flex flex-col items-center justify-center min-h-[240px]">
               {/* Animated Scanner Ring */}
-              <div className="relative w-12 h-12 mb-6">
-                <div className="absolute inset-0 border-4 border-blue-500/30 rounded-full"></div>
-                <div className="absolute inset-0 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+              <div className="relative w-20 h-20 mb-8">
+                <div className="absolute inset-0 border-4 border-cyan-500/20 rounded-full"></div>
+                <div className="absolute inset-0 border-4 border-cyan-400 border-t-transparent rounded-full animate-spin"></div>
                 <div className="absolute inset-0 flex items-center justify-center">
-                  <svg className="w-5 h-5 text-blue-400 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                  <svg className="w-8 h-8 text-cyan-300 animate-pulse" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
                 </div>
               </div>
 
               {/* Rapidly Updating Text */}
-              <div className="text-emerald-400 text-sm md:text-base font-bold tracking-wide animate-pulse text-center">
+              <div className="text-cyan-300 text-lg sm:text-xl font-bold tracking-wide animate-pulse text-center">
                 &gt; {loadingText}
-                <span className="inline-block w-2 h-4 bg-emerald-400 ml-1 animate-[ping_1s_infinite]"></span>
+                <span className="inline-block w-2.5 h-5 bg-cyan-400 ml-2 animate-[ping_1s_infinite]"></span>
               </div>
             </div>
           </div>
@@ -758,7 +762,7 @@ export default function UploadCard({
             agentResearch={result.agent_research}
           />
         ) : (
-          <div className="p-12 text-center text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">
+          <div className="p-14 text-center text-[#0B1B3D]/70 text-lg font-bold rounded-3xl border-2 border-sky-100 bg-[#F4F9FF] shadow-sm">
             Awaiting neuro-imaging upload for ResNet-50 analysis...
           </div>
         )}

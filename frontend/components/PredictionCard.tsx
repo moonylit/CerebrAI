@@ -21,6 +21,7 @@ import {
   Crosshair,
   Cpu,
   Sliders,
+  Sparkles,
 } from "lucide-react";
 
 type Props = {
@@ -74,44 +75,50 @@ export default function PredictionCard({
   const displayAccession =
     accessionId || `ACC-${new Date().toISOString().slice(0, 10).replace(/-/g, "")}-9842`;
 
+  // Radial chart circumference calculation (radius = 28)
+  const radius = 28;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset = circumference - Math.min(Math.max(confidence, 0), 1) * circumference;
+
   return (
-    <div className="mt-12 bg-white/95 backdrop-blur-md rounded-3xl border-2 border-blue-200/80 shadow-2xl shadow-blue-900/10 p-8 sm:p-12">
+    <div className="mt-10 rounded-3xl border-2 border-sky-100 bg-white p-8 sm:p-12 text-[#0B1B3D] shadow-xl shadow-sky-950/5 relative overflow-hidden">
       {/* ------------------------------------------------------------- */}
       {/* 1. TOP READOUT HEADER                                         */}
       {/* ------------------------------------------------------------- */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-blue-200/60 pb-6 mb-8 gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-sky-100 pb-8 mb-10 gap-6 relative z-10">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-300 bg-emerald-100 px-3.5 py-1 text-sm font-mono font-bold text-emerald-900 shadow-xs">
-            <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
+          <div className="inline-flex items-center gap-2.5 rounded-full border border-sky-200 bg-sky-50 px-4 py-1.5 text-xs sm:text-sm font-mono font-bold text-[#0284C7]">
+            <span className="h-2.5 w-2.5 rounded-full bg-[#FFE600] border border-[#0B1B3D]" />
             <span>Inference Completed</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 mt-2">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#0B1B3D] mt-4">
             Prediction Result
           </h2>
         </div>
 
         <div
-          className={`overflow-hidden p-6 rounded-2xl border-2 flex flex-col items-center justify-center text-center shadow-md min-w-[220px] max-w-sm w-full ${
+          className={`p-6 sm:p-8 rounded-2xl border-2 flex flex-col items-center justify-center text-center min-w-[240px] max-w-md w-full shadow-lg ${
             isNoTumor
-              ? "border-emerald-300 bg-emerald-50/80 text-emerald-900"
-              : "border-purple-200 bg-purple-50/50 text-slate-800"
+              ? "border-emerald-500 bg-emerald-50 text-emerald-900"
+              : "border-[#FFE600] bg-[#0B1B3D] text-[#FFE600]"
           }`}
         >
-          <span className="text-xs font-bold text-purple-600 tracking-widest uppercase">
+          <span className="text-xs sm:text-sm font-bold text-[#FFE600] tracking-wider uppercase">
             Identified Class
           </span>
-          <h2 className="text-3xl md:text-4xl font-black text-slate-800 tracking-tight break-words text-center w-full mt-2">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight break-words text-center w-full mt-2">
             {formattedPrediction}
           </h2>
         </div>
       </div>
 
       {/* Dynamic Synthesized Clinical Action Plan */}
-      <div className="bg-emerald-50/50 p-6 rounded-2xl border border-emerald-100 mb-6">
-        <h4 className="text-xs font-bold text-emerald-800 tracking-widest uppercase mb-3">
-          Synthesized Clinical Action Plan
+      <div className="bg-[#F4F9FF] p-8 sm:p-10 rounded-3xl border-2 border-sky-200 mb-8 shadow-sm relative z-10">
+        <h4 className="text-sm font-mono font-bold text-[#0284C7] tracking-widest uppercase mb-4 flex items-center gap-2.5">
+          <Sparkles className="h-5 w-5 text-[#FFE600] fill-[#FFE600]" />
+          <span>Synthesized Clinical Action Plan</span>
         </h4>
-        <p className="text-slate-700 leading-relaxed font-medium">
+        <p className="text-[#0B1B3D] text-lg sm:text-xl leading-relaxed font-bold">
           {formattedPrediction
             ? formattedPrediction.toLowerCase().includes('no')
               ? "No abnormal mass detected. Standard guidelines apply."
@@ -121,79 +128,105 @@ export default function PredictionCard({
       </div>
 
       {/* UI Warning (Below Results) */}
-      <div className="mb-8 p-4 bg-amber-50 border-l-4 border-amber-500 rounded-xl flex items-start gap-3 shadow-sm w-full">
-        <svg className="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <div className="mb-10 p-6 bg-amber-50 border-l-4 border-[#FFE600] rounded-2xl flex items-start gap-4 shadow-sm w-full relative z-10 border border-amber-200">
+        <svg className="w-6 h-6 text-amber-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
         </svg>
-        <p className="text-sm text-amber-900 font-medium leading-relaxed">
-          <strong>Clinical Safety Notice:</strong> This AI-generated analysis is for preliminary triage only. It is NOT a definitive diagnosis. Clinical correlation by a certified neuro-oncologist is strictly required.
+        <p className="text-base text-amber-950 font-semibold leading-relaxed">
+          <strong className="text-amber-900 font-black">Clinical Safety Notice:</strong> This AI-generated analysis is for preliminary triage only. It is NOT a definitive diagnosis. Clinical correlation by a certified neuro-oncologist is strictly required.
         </p>
       </div>
 
       {/* ------------------------------------------------------------- */}
-      {/* 2. TOP METRICS STRIP (5 Micro-Stat Blocks)                    */}
+      {/* 2. TOP METRICS STRIP (5 Micro-Stat Blocks with Radial Gauge) */}
       {/* ------------------------------------------------------------- */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5 mb-10">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5 sm:gap-6 mb-12 relative z-10">
         {/* Micro-Stat 1: Accession UID */}
-        <div className="rounded-2xl bg-gradient-to-br from-white to-slate-50 border-2 border-slate-200 p-5 flex flex-col justify-between shadow-xs">
-          <div className="flex items-center justify-between text-slate-600 text-xs">
-            <span className="font-mono font-bold uppercase tracking-wider text-xs">Accession ID</span>
-            <Fingerprint className="h-4 w-4 text-blue-600" />
+        <div className="rounded-2xl bg-[#091f42]/80 border-2 border-sky-400/25 p-6 flex flex-col justify-between shadow-lg shadow-sky-950/20 hover:border-sky-400/40 transition-colors">
+          <div className="flex items-center justify-between text-slate-400 text-xs sm:text-sm">
+            <span className="font-mono font-bold uppercase tracking-wider">Accession ID</span>
+            <Fingerprint className="h-5 w-5 text-sky-400" />
           </div>
-          <p className="mt-3 text-sm sm:text-base font-mono font-bold text-slate-900 truncate" title={displayAccession}>
+          <p className="mt-4 text-base sm:text-lg font-mono font-bold text-white truncate" title={displayAccession}>
             {displayAccession}
           </p>
         </div>
 
         {/* Micro-Stat 2: Model Version */}
-        <div className="rounded-2xl bg-gradient-to-br from-white to-blue-50/30 border-2 border-blue-200 p-5 flex flex-col justify-between shadow-xs">
-          <div className="flex items-center justify-between text-blue-800 text-xs">
-            <span className="font-mono font-bold uppercase tracking-wider text-xs">Model Engine</span>
-            <Cpu className="h-4 w-4 text-blue-600" />
+        <div className="rounded-2xl bg-[#091f42]/80 border-2 border-sky-400/25 p-6 flex flex-col justify-between shadow-lg shadow-sky-950/20 hover:border-sky-400/40 transition-colors">
+          <div className="flex items-center justify-between text-sky-300 text-xs sm:text-sm">
+            <span className="font-mono font-bold uppercase tracking-wider">Model Engine</span>
+            <Cpu className="h-5 w-5 text-yellow-400" />
           </div>
-          <p className="mt-3 text-sm sm:text-base font-mono font-black text-blue-700">
+          <p className="mt-4 text-lg sm:text-xl font-mono font-black text-white">
             ResNet-50 v2
           </p>
         </div>
 
-        {/* Micro-Stat 3: Softmax Confidence */}
-        <div className="rounded-2xl bg-gradient-to-br from-white to-emerald-50/30 border-2 border-emerald-200 p-5 flex flex-col justify-between shadow-xs">
-          <div className="flex items-center justify-between text-emerald-800 text-xs">
-            <span className="font-mono font-bold uppercase tracking-wider text-xs">Confidence</span>
-            <Activity className="h-4 w-4 text-emerald-600" />
+        {/* Micro-Stat 3: Softmax Confidence with Circular Radial Chart */}
+        <div className="rounded-2xl bg-[#091f42]/80 border-2 border-yellow-400/40 p-6 flex flex-col justify-between shadow-lg shadow-sky-950/30 hover:border-yellow-400 transition-colors relative overflow-hidden">
+          <div className="flex items-center justify-between text-yellow-300 text-xs sm:text-sm">
+            <span className="font-mono font-bold uppercase tracking-wider">Confidence</span>
+            <Activity className="h-5 w-5 text-yellow-400" />
           </div>
-          <p className="mt-3 text-xl sm:text-2xl font-mono font-black text-emerald-600">
-            {(confidence * 100).toFixed(2)}%
-          </p>
+          <div className="mt-3 flex items-center justify-between gap-3">
+            <p className="text-2xl sm:text-3xl font-mono font-black text-yellow-400">
+              {(confidence * 100).toFixed(2)}%
+            </p>
+            {/* SVG Circular Radial Progress Gauge */}
+            <div className="relative w-14 h-14 shrink-0">
+              <svg className="w-14 h-14 -rotate-90" viewBox="0 0 64 64">
+                <circle
+                  cx="32"
+                  cy="32"
+                  r={radius}
+                  className="stroke-slate-800"
+                  strokeWidth="6"
+                  fill="transparent"
+                />
+                <circle
+                  cx="32"
+                  cy="32"
+                  r={radius}
+                  className="stroke-yellow-400 transition-all duration-700 ease-out"
+                  strokeWidth="6"
+                  strokeDasharray={circumference}
+                  strokeDashoffset={strokeDashoffset}
+                  strokeLinecap="round"
+                  fill="transparent"
+                />
+              </svg>
+            </div>
+          </div>
         </div>
 
         {/* Micro-Stat 4: Detection Latency */}
-        <div className="rounded-2xl bg-gradient-to-br from-white to-sky-50/30 border-2 border-sky-200 p-5 flex flex-col justify-between shadow-xs">
-          <div className="flex items-center justify-between text-sky-800 text-xs">
-            <span className="font-mono font-bold uppercase tracking-wider text-xs">Inference Time</span>
-            <Clock className="h-4 w-4 text-sky-600" />
+        <div className="rounded-2xl bg-[#091f42]/80 border-2 border-sky-400/25 p-6 flex flex-col justify-between shadow-lg shadow-sky-950/20 hover:border-sky-400/40 transition-colors">
+          <div className="flex items-center justify-between text-sky-300 text-xs sm:text-sm">
+            <span className="font-mono font-bold uppercase tracking-wider">Inference Time</span>
+            <Clock className="h-5 w-5 text-sky-400" />
           </div>
-          <p className="mt-3 text-xl sm:text-2xl font-mono font-black text-sky-600">
+          <p className="mt-4 text-2xl sm:text-3xl font-mono font-black text-sky-300">
             {processingTime.toFixed(2)} ms
           </p>
         </div>
 
         {/* Micro-Stat 5: Clinical Risk Triage Status */}
-        <div className="col-span-2 sm:col-span-1 rounded-2xl bg-gradient-to-br from-white to-rose-50/30 border-2 border-rose-200 p-5 flex flex-col justify-between shadow-xs">
-          <div className="flex items-center justify-between text-slate-700 text-xs">
-            <span className="font-mono font-bold uppercase tracking-wider text-xs">Triage Stratum</span>
+        <div className="col-span-2 sm:col-span-1 rounded-2xl bg-[#091f42]/80 border-2 border-sky-400/25 p-6 flex flex-col justify-between shadow-lg shadow-sky-950/20 hover:border-sky-400/40 transition-colors">
+          <div className="flex items-center justify-between text-slate-300 text-xs sm:text-sm">
+            <span className="font-mono font-bold uppercase tracking-wider">Triage Stratum</span>
             {isNoTumor ? (
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              <CheckCircle2 className="h-5 w-5 text-emerald-400" />
             ) : (
-              <ShieldAlert className="h-4 w-4 text-rose-600" />
+              <ShieldAlert className="h-5 w-5 text-yellow-400" />
             )}
           </div>
-          <div className="mt-3">
+          <div className="mt-4">
             <span
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-bold ${
+              className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm font-bold ${
                 isNoTumor
-                  ? "bg-emerald-100 text-emerald-800 border border-emerald-300"
-                  : "bg-rose-100 text-rose-800 border border-rose-300"
+                  ? "bg-emerald-950/70 text-emerald-300 border border-emerald-500/50"
+                  : "bg-yellow-950/70 text-yellow-300 border border-yellow-500/50"
               }`}
             >
               {isNoTumor ? "Nominal Surveillance" : "Escalation Recommended"}
@@ -205,31 +238,31 @@ export default function PredictionCard({
       {/* ------------------------------------------------------------- */}
       {/* 3. INTERACTIVE DUAL-VIEWER & CLINICAL AGENT PANEL ROW          */}
       {/* ------------------------------------------------------------- */}
-      <div className="mb-8 grid grid-cols-1 xl:grid-cols-2 gap-6 items-start">
+      <div className="mb-8 grid grid-cols-1 xl:grid-cols-2 gap-6 items-start relative z-10">
         {/* Left Column: Interactive Dual-Viewer (Raw vs Grad-CAM) */}
         {heatmapFilename ? (
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/80 p-6 shadow-sm">
+          <div className="rounded-2xl border border-sky-400/30 bg-[#091f42]/75 p-6 shadow-xl backdrop-blur-md">
             {/* Viewer Controls Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-slate-200 pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 border-b border-sky-400/20 pb-3">
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
-                  <Layers className="h-5 w-5 text-sky-600" />
+                <h3 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                  <Layers className="h-5 w-5 text-sky-400" />
                   <span>Grad-CAM Heatmap Localization</span>
                 </h3>
-                <span className="font-mono text-xs text-slate-500 block mt-0.5">
+                <span className="font-mono text-xs text-sky-300/70 block mt-0.5">
                   Generated file: {heatmapFilename}
                 </span>
               </div>
 
               {/* View Mode Toggle Controls */}
-              <div className="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <div className="flex items-center gap-1.5 bg-[#06152d] p-1 rounded-xl border border-sky-400/30">
                 <button
                   type="button"
                   onClick={() => setViewMode("side-by-side")}
                   className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
                     viewMode === "side-by-side"
-                      ? "bg-white text-sky-800 border border-slate-200 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-sky-500/25 text-white border border-sky-400/50 shadow-xs"
+                      : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Side-by-Side
@@ -239,8 +272,8 @@ export default function PredictionCard({
                   onClick={() => setViewMode("raw")}
                   className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
                     viewMode === "raw"
-                      ? "bg-white text-sky-800 border border-slate-200 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-sky-500/25 text-white border border-sky-400/50 shadow-xs"
+                      : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Raw MRI
@@ -250,8 +283,8 @@ export default function PredictionCard({
                   onClick={() => setViewMode("gradcam")}
                   className={`px-3 py-1 text-xs font-semibold rounded-lg transition ${
                     viewMode === "gradcam"
-                      ? "bg-white text-sky-800 border border-slate-200 shadow-xs"
-                      : "text-slate-600 hover:text-slate-900"
+                      ? "bg-yellow-400/20 text-yellow-300 border border-yellow-400/50 shadow-xs"
+                      : "text-slate-400 hover:text-white"
                   }`}
                 >
                   Grad-CAM Overlay
@@ -260,7 +293,7 @@ export default function PredictionCard({
                   type="button"
                   onClick={() => setShowCrosshairs(!showCrosshairs)}
                   className={`p-1.5 rounded-lg transition text-xs ${
-                    showCrosshairs ? "text-sky-700 bg-sky-50" : "text-slate-400 hover:text-slate-600"
+                    showCrosshairs ? "text-yellow-300 bg-yellow-950/60 border border-yellow-400/40" : "text-slate-500 hover:text-slate-300"
                   }`}
                   title="Toggle Inspection Crosshairs"
                 >
@@ -274,8 +307,8 @@ export default function PredictionCard({
               {viewMode === "side-by-side" ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Left: Raw MRI */}
-                  <div className="relative rounded-2xl border border-slate-300 bg-black/95 p-3 flex flex-col items-center shadow-md">
-                    <span className="absolute top-4 left-4 z-10 px-2.5 py-1 rounded-md bg-black/80 border border-slate-700 text-xs font-mono font-bold text-slate-300">
+                  <div className="relative rounded-2xl border border-sky-400/20 bg-black/95 p-3 flex flex-col items-center shadow-lg">
+                    <span className="absolute top-4 left-4 z-10 px-2.5 py-1 rounded-md bg-[#06152d]/90 border border-sky-400/40 text-xs font-mono font-bold text-slate-200">
                       Raw Scan
                     </span>
                     <div className="relative overflow-hidden rounded-xl w-full h-[360px] sm:h-[420px] flex items-center justify-center">
@@ -288,20 +321,20 @@ export default function PredictionCard({
                         }}
                       />
                       {showCrosshairs && (
-                        <div className="pointer-events-none absolute inset-0 border border-cyan-500/15">
-                          <div className="absolute inset-x-0 top-1/2 border-t border-cyan-500/20 border-dashed" />
-                          <div className="absolute inset-y-0 left-1/2 border-l border-cyan-500/20 border-dashed" />
+                        <div className="pointer-events-none absolute inset-0 border border-sky-400/20">
+                          <div className="absolute inset-x-0 top-1/2 border-t border-sky-400/30 border-dashed" />
+                          <div className="absolute inset-y-0 left-1/2 border-l border-sky-400/30 border-dashed" />
                         </div>
                       )}
                     </div>
-                    <span className="text-xs font-mono font-medium text-slate-400 mt-2">
+                    <span className="text-xs font-mono font-medium text-slate-300 mt-2">
                       Input Morphology
                     </span>
                   </div>
 
                   {/* Right: Grad-CAM Overlay */}
-                  <div className="relative rounded-2xl border border-slate-300 bg-black/95 p-3 flex flex-col items-center shadow-md">
-                    <span className="absolute top-4 left-4 z-10 px-2.5 py-1 rounded-md bg-black/80 border border-slate-700 text-xs font-mono font-bold text-cyan-300">
+                  <div className="relative rounded-2xl border border-yellow-400/30 bg-black/95 p-3 flex flex-col items-center">
+                    <span className="absolute top-4 left-4 z-10 px-2.5 py-1 rounded-md bg-yellow-950/90 border border-yellow-400/50 text-xs font-mono font-bold text-yellow-300">
                       Activation Map
                     </span>
                     <div className="relative overflow-hidden rounded-xl w-full h-[360px] sm:h-[420px] flex items-center justify-center">
@@ -314,19 +347,19 @@ export default function PredictionCard({
                         }}
                       />
                       {showCrosshairs && (
-                        <div className="pointer-events-none absolute inset-0 border border-cyan-500/20">
-                          <div className="absolute inset-x-0 top-1/2 border-t border-cyan-500/30 border-dashed" />
-                          <div className="absolute inset-y-0 left-1/2 border-l border-cyan-500/30 border-dashed" />
+                        <div className="pointer-events-none absolute inset-0 border border-yellow-400/30">
+                          <div className="absolute inset-x-0 top-1/2 border-t border-yellow-400/40 border-dashed" />
+                          <div className="absolute inset-y-0 left-1/2 border-l border-yellow-400/40 border-dashed" />
                         </div>
                       )}
                     </div>
-                    <span className="text-xs font-mono font-medium text-slate-400 mt-2">
+                    <span className="text-xs font-mono font-medium text-yellow-300 mt-2">
                       Feature Salience
                     </span>
                   </div>
                 </div>
               ) : viewMode === "raw" ? (
-                <div className="relative rounded-2xl border border-slate-300 bg-black/95 p-4 flex flex-col items-center shadow-md">
+                <div className="relative rounded-2xl border border-sky-400/20 bg-black/95 p-4 flex flex-col items-center">
                   <div className="relative overflow-hidden rounded-xl w-full h-[450px] sm:h-[500px] flex items-center justify-center">
                     <img
                       src={rawUrl}
@@ -334,18 +367,18 @@ export default function PredictionCard({
                       className="object-contain w-full h-full"
                     />
                     {showCrosshairs && (
-                      <div className="pointer-events-none absolute inset-0 border border-cyan-500/20">
-                        <div className="absolute inset-x-0 top-1/2 border-t border-cyan-500/30 border-dashed" />
-                        <div className="absolute inset-y-0 left-1/2 border-l border-cyan-500/30 border-dashed" />
+                      <div className="pointer-events-none absolute inset-0 border border-sky-400/20">
+                        <div className="absolute inset-x-0 top-1/2 border-t border-sky-400/30 border-dashed" />
+                        <div className="absolute inset-y-0 left-1/2 border-l border-sky-400/30 border-dashed" />
                       </div>
                     )}
                   </div>
-                  <span className="text-xs font-mono font-medium text-slate-400 mt-3">
+                  <span className="text-xs font-mono font-medium text-slate-300 mt-3">
                     Raw MRI Input Scan (Preprocessed)
                   </span>
                 </div>
               ) : (
-                <div className="relative rounded-2xl border border-slate-300 bg-black/95 p-4 flex flex-col items-center shadow-md">
+                <div className="relative rounded-2xl border border-yellow-400/30 bg-black/95 p-4 flex flex-col items-center">
                   <div className="relative overflow-hidden rounded-xl w-full h-[450px] sm:h-[500px] flex items-center justify-center">
                     <img
                       src={heatmapUrl}
@@ -356,13 +389,13 @@ export default function PredictionCard({
                       }}
                     />
                     {showCrosshairs && (
-                      <div className="pointer-events-none absolute inset-0 border border-cyan-500/20">
-                        <div className="absolute inset-x-0 top-1/2 border-t border-cyan-500/30 border-dashed" />
-                        <div className="absolute inset-y-0 left-1/2 border-l border-cyan-500/30 border-dashed" />
+                      <div className="pointer-events-none absolute inset-0 border border-yellow-400/30">
+                        <div className="absolute inset-x-0 top-1/2 border-t border-yellow-400/40 border-dashed" />
+                        <div className="absolute inset-y-0 left-1/2 border-l border-yellow-400/40 border-dashed" />
                       </div>
                     )}
                   </div>
-                  <span className="text-xs font-mono font-medium text-slate-400 mt-3">
+                  <span className="text-xs font-mono font-medium text-yellow-300 mt-3">
                     ResNet-50 Last Conv Layer (Activation Overlay)
                   </span>
                 </div>
@@ -370,9 +403,9 @@ export default function PredictionCard({
             </div>
 
             {/* Heatmap Spectrum Legend */}
-            <div className="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-500">
+            <div className="mt-5 pt-4 border-t border-sky-400/20 flex items-center justify-between text-xs font-mono text-slate-300">
               <span>Baseline (0.0)</span>
-              <div className="h-2.5 w-36 sm:w-56 rounded-full bg-gradient-to-r from-blue-700 via-cyan-400 via-yellow-400 to-red-600 shadow-xs" />
+              <div className="h-2.5 w-36 sm:w-56 rounded-full bg-gradient-to-r from-blue-700 via-sky-400 via-yellow-400 to-rose-500" />
               <span>Focal Peak (1.0)</span>
             </div>
           </div>
@@ -389,19 +422,19 @@ export default function PredictionCard({
       </div>
 
       {/* ------------------------------------------------------------- */}
-      {/* 4. CLASS PROBABILITIES BREAKDOWN                              */}
+      {/* 4. CLASS PROBABILITIES BREAKDOWN (Animated Glacier/Yellow Bars) */}
       {/* ------------------------------------------------------------- */}
       {probabilities && Object.keys(probabilities).length > 0 && (
-        <div className="mb-8 rounded-2xl border border-slate-200 bg-slate-50/80 p-6">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-slate-800 flex items-center gap-2">
-              <Sliders className="h-4 w-4 text-sky-600" />
+        <div className="mb-10 rounded-3xl border-2 border-sky-400/25 bg-[#091f42]/80 p-8 sm:p-10 backdrop-blur-md relative z-10 shadow-xl">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="text-sm font-mono font-bold uppercase tracking-wider text-white flex items-center gap-2.5">
+              <Sliders className="h-5 w-5 text-yellow-400" />
               <span>Class Probabilities</span>
             </h3>
-            <span className="text-xs font-mono text-slate-500">Softmax Distribution</span>
+            <span className="text-xs sm:text-sm font-mono font-bold text-sky-300">Softmax Distribution</span>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {Object.entries(probabilities).map(([label, value]) => {
               const percent = (value * 100).toFixed(2);
               const formattedLabel = formatTumorClass(label);
@@ -412,31 +445,32 @@ export default function PredictionCard({
               return (
                 <div
                   key={label}
-                  className={`rounded-xl border p-3.5 transition ${
+                  className={`rounded-2xl border-2 p-6 transition-all duration-200 ${
                     isLead
-                      ? "border-sky-300 bg-white shadow-xs"
-                      : "border-slate-200 bg-white"
+                      ? "border-[#FFE600] bg-[#0B1B3D] text-white shadow-md"
+                      : "border-sky-100 bg-[#F4F9FF] text-[#0B1B3D]"
                   }`}
                 >
-                  <div className="mb-2 flex justify-between text-sm">
+                  <div className="mb-3 flex justify-between text-base sm:text-lg">
                     <span
-                      className={`font-semibold ${
-                        isLead ? "text-sky-800" : "text-slate-700"
+                      className={`font-black ${
+                        isLead ? "text-[#FFE600]" : "text-[#0B1B3D]"
                       }`}
                     >
                       {formattedLabel}
                     </span>
-                    <span className="font-mono font-bold text-slate-800 tabular-nums">
+                    <span className={`font-mono font-black tabular-nums text-lg sm:text-xl ${isLead ? "text-white" : "text-[#0B1B3D]"}`}>
                       {percent}%
                     </span>
                   </div>
 
-                  <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
+                  {/* Extra Large Probability Bar */}
+                  <div className={`h-6 sm:h-7 overflow-hidden rounded-2xl border-2 ${isLead ? "bg-slate-900 border-slate-700" : "bg-sky-100 border-sky-300"}`}>
                     <div
-                      className={`h-2.5 rounded-full transition-all duration-500 ${
+                      className={`h-full rounded-2xl transition-all duration-500 ease-out ${
                         isLead
-                          ? "bg-gradient-to-r from-sky-500 to-blue-600"
-                          : "bg-slate-300"
+                          ? "bg-[#FFE600]"
+                          : "bg-[#0284C7]"
                       }`}
                       style={{
                         width: `${Math.min(Math.max(value * 100, 0), 100)}%`,
@@ -453,39 +487,39 @@ export default function PredictionCard({
       {/* ------------------------------------------------------------- */}
       {/* 5. PDF REPORT DOWNLOAD ACTION STRIP                           */}
       {/* ------------------------------------------------------------- */}
-      <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t-2 border-blue-200/60">
+      <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 border-t border-sky-100 relative z-10">
         <button
           type="button"
           onClick={handleDownloadReport}
           disabled={downloading}
-          className="btn-emerald inline-flex items-center gap-3 rounded-2xl px-8 py-4 text-lg font-bold text-white bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-700 hover:to-teal-800 shadow-xl shadow-emerald-600/30 transition-all hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-primary inline-flex items-center gap-3 rounded-full px-10 py-5 text-lg font-black text-[#0B1B3D] transition-all disabled:cursor-not-allowed disabled:opacity-50 cursor-pointer shadow-lg"
         >
           {downloading ? (
             <>
-              <span className="inline-block h-5 w-5 animate-spin rounded-full border-3 border-white border-r-transparent" />
+              <span className="inline-block h-5 w-5 animate-spin rounded-full border-3 border-[#0B1B3D] border-r-transparent" />
               <span>Generating Report...</span>
             </>
           ) : (
             <>
-              <FileDown className="h-5 w-5 text-emerald-100" />
+              <FileDown className="h-5 w-5 text-[#0B1B3D]" />
               <span>Download PDF Report</span>
             </>
           )}
         </button>
 
-        <span className="text-sm text-slate-600 font-mono font-medium">
-          Clinical telemetry &bull; Target Region: <strong className="text-blue-700 font-bold">{region}</strong> &bull; SerpApi audit trail logged
+        <span className="text-sm sm:text-base text-[#0B1B3D]/70 font-mono font-semibold">
+          Clinical telemetry &bull; Target Region: <strong className="text-[#0284C7] font-bold">{region}</strong> &bull; SerpApi audit trail logged
         </span>
 
         {downloadError && (
-          <div className="w-full rounded-2xl border-2 border-red-300 bg-red-50 p-4 text-sm font-semibold text-red-800">
+          <div className="w-full rounded-2xl border border-rose-500/40 bg-rose-950/60 p-5 text-base font-semibold text-rose-200">
             {downloadError}
           </div>
         )}
       </div>
 
       {/* PDF Report Print Clinical Disclaimer */}
-      <div className="mt-12 pt-4 border-t border-gray-300 text-[10px] text-gray-500 text-center print:block">
+      <div className="mt-12 pt-4 border-t border-slate-800 text-[10px] text-slate-400 text-center print:block">
         <strong>CLINICAL DISCLAIMER:</strong> This document was generated by an autonomous AI triage system. It does not replace professional medical consultation. A certified physician must review all findings.
       </div>
     </div>

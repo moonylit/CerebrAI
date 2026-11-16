@@ -84,26 +84,26 @@ export default function RegionSelector({
       <div className="flex items-center justify-between text-sm">
         <label
           htmlFor="region-input"
-          className="flex items-center gap-2 font-bold text-slate-800"
+          className="flex items-center gap-2 font-bold text-white"
         >
-          <MapPin className="h-4 w-4 text-blue-600" />
+          <MapPin className="h-4 w-4 text-yellow-400" />
           <span>Patient Region &amp; Referral Routing</span>
         </label>
         <button
           type="button"
           onClick={handleAutoDetect}
           disabled={disabled || isDetecting}
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-blue-700 hover:text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 transition disabled:opacity-50 shadow-xs"
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold text-yellow-300 hover:text-slate-950 bg-yellow-950/60 hover:bg-yellow-400 border border-yellow-400/40 transition disabled:opacity-50 shadow-xs cursor-pointer"
           title="Auto-detect current location via browser geolocation"
         >
           {isDetecting ? (
             <>
-              <Loader2 className="h-3.5 w-3.5 animate-spin text-blue-600" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-yellow-400" />
               <span>Detecting...</span>
             </>
           ) : (
             <>
-              <Crosshair className="h-3.5 w-3.5 text-blue-600" />
+              <Crosshair className="h-3.5 w-3.5 text-yellow-400" />
               <span>Auto-detect</span>
             </>
           )}
@@ -121,20 +121,20 @@ export default function RegionSelector({
           }}
           disabled={disabled}
           placeholder="e.g., Jaipur, New Delhi, London, Boston"
-          className="w-full px-6 py-4 text-lg bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all text-slate-800 font-medium disabled:opacity-50"
+          className="w-full px-6 py-4 text-lg bg-[#06152d]/90 border-2 border-sky-400/30 rounded-2xl focus:outline-none focus:border-yellow-400 focus:ring-2 focus:ring-yellow-400 transition-all text-white placeholder-slate-500 font-bold disabled:opacity-50 shadow-inner"
         />
-        <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none">
-          <Sparkles className="h-5 w-5 text-blue-400" />
+        <div className="absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none">
+          <Sparkles className="h-6 w-6 text-yellow-400" />
         </div>
       </div>
 
       {detectError && (
-        <p className="text-xs font-medium text-amber-700 pl-1">{detectError}</p>
+        <p className="text-sm font-medium text-yellow-300 pl-1">{detectError}</p>
       )}
 
       {/* Preset Hubs */}
       <div className="flex flex-wrap gap-3 mt-4 items-center">
-        <span className="text-sm font-bold text-slate-500 mr-0.5">Quick Hubs:</span>
+        <span className="text-sm sm:text-base font-bold text-slate-300 mr-1">Quick Hubs:</span>
         {PRESET_REGIONS.map((preset) => (
           <button
             key={preset}
@@ -144,10 +144,10 @@ export default function RegionSelector({
               setDetectError(null);
               onChange(preset);
             }}
-            className={`px-4 py-2 text-sm font-bold rounded-lg transition ${
+            className={`px-4 py-2 text-sm font-bold rounded-xl transition cursor-pointer ${
               value.trim().toLowerCase() === preset.toLowerCase()
-                ? "bg-blue-600 text-white border border-blue-600 shadow-sm"
-                : "bg-blue-50/70 hover:bg-blue-100 text-blue-900 border border-blue-200/80"
+                ? "bg-yellow-400 text-slate-950 border-2 border-yellow-400 font-black shadow-md"
+                : "bg-[#071224] hover:bg-slate-800 text-slate-300 border-2 border-slate-700 hover:text-white"
             }`}
           >
             {preset}

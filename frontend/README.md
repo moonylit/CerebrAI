@@ -1,6 +1,12 @@
-# Brain Tumour AI — Next.js Frontend Dashboard
+# CerebrAI — Next.js Clinical Frontend Dashboard
 
-Modern web dashboard for Brain Tumour MRI classification, interactive explainability heatmaps, history exploration, and model analytics.
+Academic Project-Based Learning (PBL) submission for 3rd-year B.Tech Information Technology coursework at Manipal University Jaipur.
+
+---
+
+## Overview
+
+The CerebrAI frontend is an enterprise-grade clinical decision-support interface engineered using **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS**. It communicates with the FastAPI neural inference backend to provide real-time MRI anomaly classification, Grad-CAM anatomical explainability overlays, longitudinal patient tracking, and automated geospatial tertiary referral routing.
 
 ---
 
@@ -13,7 +19,7 @@ Copy `.env.local.example` to `.env.local`:
 cp .env.local.example .env.local
 ```
 
-Ensure `NEXT_PUBLIC_API_URL` points to the running FastAPI server:
+Ensure `NEXT_PUBLIC_API_URL` points to the active FastAPI backend service:
 ```env
 NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 ```
@@ -21,11 +27,11 @@ NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
 ### 2. Run Development Server
 
 ```bash
-npm install
+npm install --legacy-peer-deps
 npm run dev
 ```
 
-Visit [http://localhost:3000](http://localhost:3000) in your browser.
+Navigate to [http://localhost:3000](http://localhost:3000) in your browser.
 
 ---
 
@@ -38,24 +44,20 @@ npm run start
 
 ---
 
-## Features
+## Core Modules & Features
 
-- **MRI Upload & Neural Inference**: Select JPG/PNG MRI scans up to 10MB with instant preview and file validation.
-- **Grad-CAM Visualizer**: Real-time explainability overlay highlighting relevant anatomical features.
-- **Dedicated Model Evaluation Section**: Independent dashboard section with segmented control tabs (`[ Confusion Matrix ]`, `[ ROC Curve ]`, `[ Precision-Recall ]`) rendering single visualizations with contextual explanations.
-- **Clean Clinical UI & Typography**: Aesthetic dark medical interface using Geist font, SVG iconography, and consistent "No Tumor" formatting.
-- **Interactive History Browser**: Filter by tumour class, customize limit, toggle ascending/descending order, and inspect heatmaps.
-- **Real-Time Analytics**: View aggregated predictions, average confidence, latency, and class distribution percentages.
-- **PDF Report Generation**: Download official diagnostic summary PDFs with one click.
-- **Live Health Status**: Real-time minimal backend connection indicator.
+- **MRI Ingestion & Inference:** Diagnostic upload interface supporting axial brain MRI scans (WebP, JPG, PNG, up to 10MB) with client-side validation.
+- **Explainable AI (Grad-CAM) Visualizer:** Synchronized dual-viewer overlay highlighting localized anatomical salience regions.
+- **Autonomous Decision Agent:** Evidence synthesis coupling diagnostic findings with PubMed clinical standard-of-care guidelines and regional tertiary neurotrauma transfer routing.
+- **Model Evaluation Suite:** Segmented tabs for inspecting Confusion Matrix, Multi-Class ROC Curves, and Precision-Recall metrics.
+- **Patient History & Longitudinal Trajectory:** Longitudinal tumor tracking across patient accession records with filtering and sorting.
+- **Audit-Ready PDF Dossier:** Client-side and server-rendered generation of comprehensive clinical transfer dossiers.
 
 ---
 
-## Automated Testing
+## Automated Testing Suite
 
-The frontend test suite is built with [Vitest](https://vitest.dev/), [React Testing Library](https://testing-library.com/), and [jsdom](https://github.com/jsdom/jsdom).
-
-### Run Test Suite
+Built with [Vitest](https://vitest.dev/), [React Testing Library](https://testing-library.com/), and [jsdom](https://github.com/jsdom/jsdom).
 
 ```bash
 # Run all tests once
@@ -67,15 +69,3 @@ npm run test:run
 # Run tests in watch mode
 npm run test:watch
 ```
-
-### Test Coverage Architecture
-
-- `tests/api.test.ts`: Centralized Axios API client (`lib/api.ts`), health check, MRI prediction upload, history query params (limit, filter, sort), statistics, evaluation metrics & plots, PDF report download trigger, tumor class formatting helper, and backend error formatters.
-- `tests/UploadCard.test.tsx`: MRI scan selection, format & size validation (JPG/PNG, max 10MB, non-empty), prediction loading state, result rendering, verification that evaluation charts are not auto-opened, and event dispatch.
-- `tests/PredictionCard.test.tsx`: Prediction class, confidence %, inference latency, Grad-CAM heatmap localization rendering, error fallback, PDF report download, "No Tumor" casing, and class probabilities breakdown.
-- `tests/HistoryCard.test.tsx`: Initial history fetch, empty state, class filtering, sort order toggle, limit selector, Grad-CAM modal preview, and retry behavior.
-- `tests/Stats.test.tsx`: Aggregated analytics fetch, loading skeleton, primary metrics, class distribution breakdown, and connection retry.
-- `tests/EvaluationCard.test.tsx`: Segmented tab switching (`Confusion Matrix`, `ROC Curve`, `Precision-Recall`), single-visualization rendering, contextual explanations, real ResNet50 metrics (Accuracy, Precision, Recall, F1), and "No Tumor" formatting.
-- `tests/Navbar.test.tsx`: Header brand title, navigation anchors (including Evaluation), and dynamic backend health status pill.
-- `tests/page.test.tsx`: Top-level page integration ensuring all dashboard sections mount cleanly.
-

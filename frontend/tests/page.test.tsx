@@ -46,9 +46,8 @@ describe("Page Integration (app/page.tsx)", () => {
   it("renders all top-level landing page sections in the standardized order without crashing", async () => {
     render(<Home />);
 
-    // 1. Header (SerpApi / Nav / CerebrAI)
+    // 1. Header (Nav & Health Status)
     expect(screen.getByText("CerebrAI")).toBeInTheDocument();
-    expect(screen.getByText("SerpApi")).toBeInTheDocument();
     expect(screen.getByText("API Online")).toBeInTheDocument();
 
     // 2. Hero Section
@@ -80,7 +79,7 @@ describe("Page Integration (app/page.tsx)", () => {
 
     // 6. Footer
     expect(
-      screen.getByText(/NeuroAgent is an experimental AI decision-support system/i),
+      screen.getByText(/CerebrAI is an experimental AI decision-support system/i),
     ).toBeInTheDocument();
   });
 

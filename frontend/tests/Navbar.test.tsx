@@ -16,15 +16,13 @@ describe("Navbar Component", () => {
     vi.clearAllMocks();
   });
 
-  it("renders SerpApi branding, brand logo, and navigation links", () => {
+  it("renders brand logo and navigation links", () => {
     (api.checkBackendHealth as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce(
       { status: "healthy", model_loaded: true },
     );
 
     render(<Navbar />);
 
-    expect(screen.getByText(/Powered By/i)).toBeInTheDocument();
-    expect(screen.getByText("SerpApi")).toBeInTheDocument();
     expect(screen.getByText("CerebrAI")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Upload" })).toHaveAttribute(
       "href",

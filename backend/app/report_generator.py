@@ -505,7 +505,7 @@ def generate_diagnostic_dossier(
 
             fac_table_data = [
                 [Paragraph(f"<b>{idx}. {fac_name}</b> <font color='#0284C7'>({rating_str})</font>", card_title_style)],
-                [Paragraph(f"📍 Address: {address}", body_style)],
+                [Paragraph(f"Address: {address}", body_style)],
                 [Paragraph(" &bull; ".join(fac_meta_parts), card_meta_style)],
             ]
             fac_table = Table(fac_table_data, colWidths=[540])

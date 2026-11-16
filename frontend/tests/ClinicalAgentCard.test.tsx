@@ -94,7 +94,7 @@ describe("ClinicalAgentCard Component", () => {
     );
 
     expect(screen.getByText("Escalation Recommended")).toBeInTheDocument();
-    expect(screen.getByText("SerpApi AI Agent (Track 01)")).toBeInTheDocument();
+    expect(screen.getByText("Autonomous Clinical Agent")).toBeInTheDocument();
     expect(
       screen.getByText(/Presumptive Glioma detected with 98.5% confidence/i),
     ).toBeInTheDocument();

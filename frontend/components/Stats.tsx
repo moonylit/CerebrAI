@@ -53,58 +53,58 @@ export default function Stats({ refreshTrigger }: Props) {
     {
       value: stats ? stats.total_predictions.toLocaleString() : "-",
       label: "Total Predictions",
-      color: "text-sky-600",
-      bg: "border-2 border-sky-200 bg-gradient-to-br from-sky-50/80 via-white to-sky-50/30 shadow-lg shadow-sky-500/10",
-      labelColor: "text-sky-900",
+      color: "text-[#0284C7] font-black",
+      bg: "border-2 border-sky-100 bg-white shadow-xl shadow-sky-950/5",
+      labelColor: "text-[#0284C7]",
     },
     {
       value: stats ? formatConfidence(stats.average_confidence) : "-",
       label: "Average Confidence",
-      color: "text-emerald-600",
-      bg: "border-2 border-emerald-200 bg-gradient-to-br from-emerald-50/80 via-white to-emerald-50/30 shadow-lg shadow-emerald-500/10",
-      labelColor: "text-emerald-900",
+      color: "text-[#FFE600] font-black",
+      bg: "border-2 border-[#FFE600] bg-[#0B1B3D] shadow-xl text-white",
+      labelColor: "text-[#FFE600]",
     },
     {
       value: stats ? formatTime(stats.average_processing_time_ms) : "-",
       label: "Average Inference",
-      color: "text-amber-600",
-      bg: "border-2 border-amber-200 bg-gradient-to-br from-amber-50/80 via-white to-amber-50/30 shadow-lg shadow-amber-500/10",
-      labelColor: "text-amber-900",
+      color: "text-[#0B1B3D] font-black",
+      bg: "border-2 border-sky-100 bg-white shadow-xl shadow-sky-950/5",
+      labelColor: "text-[#0B1B3D]",
     },
     {
       value: stats?.most_common_prediction
         ? formatTumorClass(stats.most_common_prediction)
         : "N/A",
       label: "Most Common Class",
-      color: "text-purple-600",
-      bg: "border-2 border-purple-200 bg-gradient-to-br from-purple-50/80 via-white to-purple-50/30 shadow-lg shadow-purple-500/10",
-      labelColor: "text-purple-900",
+      color: "text-[#0B1B3D] font-black",
+      bg: "border-2 border-[#0B1B3D]/20 bg-[#FFE600] shadow-xl text-[#0B1B3D]",
+      labelColor: "text-[#0B1B3D]",
     },
   ];
 
   const allClasses = ["glioma", "meningioma", "pituitary", "notumor"];
 
   return (
-    <section id="stats" className="mx-auto max-w-[1720px] w-full px-6 sm:px-8 py-20">
-      <div className="mb-14 text-center">
-        <h2 className="text-4xl sm:text-5xl font-black tracking-tight text-slate-900">
+    <section id="stats" className="mx-auto max-w-[1920px] w-full px-6 sm:px-12 lg:px-16 py-16 text-[#0B1B3D]">
+      <div className="mb-12 text-center">
+        <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-[#0B1B3D]">
           Prediction Statistics &amp; Analytics
         </h2>
-        <p className="mt-3 text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed">
+        <p className="mt-4 text-xl sm:text-2xl text-[#0B1B3D]/70 max-w-4xl mx-auto leading-relaxed font-medium">
           Aggregated analytics computed in real-time from inference history.
         </p>
       </div>
 
       {/* Loading Skeleton */}
       {loading && !stats && (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {[1, 2, 3, 4].map((i) => (
             <div
               key={i}
-              className="animate-pulse rounded-2xl border-2 border-slate-200 bg-slate-50 p-10 text-center"
+              className="animate-pulse rounded-3xl border-2 border-sky-950 bg-[#081a38]/85 p-12 text-center"
             >
-              <div className="mx-auto h-12 w-24 rounded bg-slate-200" />
-              <div className="mx-auto mt-4 h-4 w-32 rounded bg-slate-100" />
+              <div className="mx-auto h-16 w-32 rounded bg-[#06152d]" />
+              <div className="mx-auto mt-6 h-6 w-40 rounded bg-[#06152d]" />
             </div>
           ))}
         </div>
@@ -112,14 +112,14 @@ export default function Stats({ refreshTrigger }: Props) {
 
       {/* Error Banner */}
       {error && !stats && (
-        <div className="rounded-2xl border-2 border-red-200 bg-red-50 p-10 text-center shadow-sm">
-          <p className="font-bold text-lg text-red-800">
+        <div className="rounded-3xl border-2 border-rose-500/40 bg-rose-950/60 p-12 text-center shadow-lg">
+          <p className="font-bold text-xl text-rose-200">
             Failed to load statistics from backend
           </p>
-          <p className="mt-1 text-sm text-red-700">{error}</p>
+          <p className="mt-2 text-base text-rose-300">{error}</p>
           <button
             onClick={fetchStats}
-            className="mt-5 rounded-xl border-2 border-red-300 bg-white px-6 py-3 text-sm font-bold text-red-700 hover:bg-red-50 shadow-sm"
+            className="mt-6 rounded-2xl border border-rose-500/60 bg-rose-900/60 px-8 py-4 text-base font-black text-rose-100 hover:bg-rose-800 shadow-md cursor-pointer"
           >
             Retry Connection
           </button>
@@ -129,32 +129,32 @@ export default function Stats({ refreshTrigger }: Props) {
       {/* Stats Display */}
       {stats && (
         <>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
             {primaryCards.map((stat) =>
               stat.label === "Most Common Class" ? (
                 <div
                   key={stat.label}
-                  className="overflow-hidden p-6 flex flex-col items-center justify-center bg-purple-50/50 rounded-2xl border border-purple-100 transition-all hover:scale-102 hover:shadow-md"
+                  className="w-full min-w-fit px-8 py-6 flex flex-col items-center justify-center bg-[#081a38]/85 rounded-3xl border-2 border-yellow-400/40 shadow-xl"
                 >
-                  <h3 className="text-2xl md:text-3xl font-black text-slate-800 tracking-tight break-words text-center w-full">
+                  <h3 className="text-3xl md:text-4xl lg:text-5xl font-black text-white tracking-tight break-keep whitespace-nowrap text-center w-full">
                     {stat.value}
                   </h3>
-                  <p className="text-xs font-bold text-purple-600 tracking-widest uppercase mt-1">
+                  <p className="text-sm sm:text-base font-bold text-yellow-400 tracking-widest uppercase mt-4 whitespace-nowrap">
                     {stat.label}
                   </p>
                 </div>
               ) : (
                 <div
                   key={stat.label}
-                  className={`rounded-3xl p-10 text-center transition-all hover:scale-102 hover:shadow-xl ${stat.bg}`}
+                  className={`rounded-3xl p-8 sm:p-12 text-center shadow-xl ${stat.bg}`}
                 >
                   <h3
-                    className={`text-5xl sm:text-6xl font-black font-mono tracking-tight ${stat.color}`}
+                    className={`text-6xl sm:text-7xl lg:text-8xl font-black font-mono tracking-tight ${stat.color}`}
                   >
                     {stat.value}
                   </h3>
                   <p
-                    className={`mt-4 text-sm font-mono font-bold uppercase tracking-wider ${stat.labelColor}`}
+                    className={`mt-4 text-sm sm:text-base font-mono font-bold uppercase tracking-wider ${stat.labelColor}`}
                   >
                     {stat.label}
                   </p>
@@ -165,12 +165,12 @@ export default function Stats({ refreshTrigger }: Props) {
 
           {/* Class Distribution Breakdown */}
           {stats.total_predictions > 0 && (
-            <div className="bg-white/90 backdrop-blur-md mt-14 rounded-3xl border-2 border-blue-200/80 shadow-2xl shadow-blue-900/10 p-8 sm:p-14">
-              <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-blue-200/60 pb-5">
-                <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <div className="mt-14 rounded-3xl border-2 border-sky-100 bg-white p-8 sm:p-12 shadow-xl shadow-sky-950/5">
+              <div className="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-sky-100 pb-6">
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-[#0B1B3D]">
                   Class Distribution &amp; Percentages
                 </h3>
-                <span className="font-mono text-sm font-bold text-blue-700 bg-blue-100 border border-blue-300 px-3 py-1 rounded-full">
+                <span className="font-mono text-sm sm:text-base font-bold text-[#0B1B3D] bg-[#FFE600] border border-[#0B1B3D]/10 px-4 py-1.5 rounded-full shadow-xs">
                   Based on {stats.total_predictions} historical records
                 </span>
               </div>
@@ -184,27 +184,28 @@ export default function Stats({ refreshTrigger }: Props) {
                   return (
                     <div
                       key={cls}
-                      className="rounded-2xl border-2 border-blue-100 bg-gradient-to-b from-white to-blue-50/30 p-6 shadow-sm hover:border-blue-300 transition"
+                      className="rounded-2xl border-2 border-sky-100 bg-[#F4F9FF] p-7 shadow-sm text-[#0B1B3D]"
                     >
                       <div className="flex items-center justify-between">
-                        <span className="font-bold text-base text-slate-900">
+                        <span className="font-black text-lg text-[#0B1B3D]">
                           {formattedClass}
                         </span>
-                        <span className="font-mono text-xs font-bold text-blue-800 bg-blue-100 border border-blue-300 px-2.5 py-1 rounded-md">
+                        <span className="font-mono text-xs sm:text-sm font-bold text-[#0284C7] bg-white px-3 py-1 rounded-lg border border-sky-200">
                           {count} {count === 1 ? "scan" : "scans"}
                         </span>
                       </div>
 
-                      <div className="mt-5 flex items-center justify-between text-xs font-mono text-slate-600">
-                        <span className="font-semibold">Cohort Share</span>
-                        <span className="font-bold text-slate-900 text-sm">
+                      <div className="mt-5 flex items-center justify-between font-mono text-[#0B1B3D]/60 font-bold">
+                        <span className="text-xs sm:text-sm">Cohort Share</span>
+                        <span className="font-black text-[#0B1B3D] text-xl sm:text-2xl">
                           {percentage.toFixed(1)}%
                         </span>
                       </div>
 
-                      <div className="mt-2.5 h-3 overflow-hidden rounded-full bg-slate-200">
+                      {/* Extra Large Progress Bar */}
+                      <div className="mt-3 h-7 sm:h-8 overflow-hidden rounded-2xl bg-sky-100 border-2 border-sky-300">
                         <div
-                          className="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-600 transition-all duration-500"
+                          className="h-full rounded-2xl bg-[#FFE600] transition-all duration-300"
                           style={{
                             width: `${Math.min(Math.max(percentage, 0), 100)}%`,
                           }}

@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "CerebrAI | Clinical MRI Segmentation",
+  title: "CerebrAI | AI Neuro-Trauma Analysis & Clinical Decision System",
   description:
-    "Clinical-grade MRI brain tumour classification and explainable AI diagnostic system powered by ResNet50 and Grad-CAM.",
+    "AI-powered neuro-trauma MRI analysis platform using ResNet-50 and Grad-CAM explainability with geospatial referral routing. Academic PBL Project, Manipal University Jaipur.",
 };
 
 export default function RootLayout({

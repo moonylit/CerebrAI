@@ -1751,5 +1751,429 @@
         },
         "accession_id": "ACC-20261010-B8B777",
         "region": "Jaipur"
+    },
+    {
+        "timestamp": "2026-11-16T01:02:42.281515",
+        "filename": "images.jpg",
+        "prediction": "meningioma",
+        "confidence": 0.9996939897537231,
+        "processing_time_ms": 68886.29,
+        "heatmap_filename": "1d7e99b098c240c6aac0682340c32a40.png",
+        "agent_research": {
+            "status": "escalation_recommended",
+            "tumor_class": "Meningioma",
+            "confidence": 0.9997,
+            "patient_city": "Jaipur",
+            "region": "Jaipur",
+            "escalation_required": true,
+            "clinical_summary": "Presumptive Meningioma detected with 100.0% confidence. Specialized surgical oncology consultation in Jaipur advised to evaluate anatomical relationship to dural sinuses and optic structures. Treatment options depend on tumor volume and mass effect, ranging from stereotactic radiosurgery to microsurgical resection.",
+            "articles": [
+                {
+                    "title": "EANO Guideline on Diagnosis and Management of Meningiomas",
+                    "snippet": "Standard multimodal recommendations emphasizing Simpson Grade I/II surgical resection, fractionated stereotactic radiotherapy for Grade 2/3 atypical variants, and DNA methylation profiling.",
+                    "url": "https://pubmed.ncbi.nlm.nih.gov/34370845/",
+                    "source": "European Association of Neuro-Oncology / The Lancet Oncology"
+                },
+                {
+                    "title": "Stereotactic Radiosurgery (SRS) vs Surgical Decompression in Skull-Base Meningiomas",
+                    "snippet": "Prospective cohort analysis indicating >94% 5-year local control rates using Gamma Knife radiosurgery for symptomatic cavernous sinus and sphenoid wing meningiomas without new neurological deficits.",
+                    "url": "https://pubmed.ncbi.nlm.nih.gov/32890638/",
+                    "source": "Journal of Neurosurgery"
+                },
+                {
+                    "title": "Articles",
+                    "snippet": "Meningiomas account for approximately one third of all primary intracranial tumors. Arising from the cells of the arachnoid mater, these neoplasms are found ...",
+                    "url": "https://www.google.com/goto?url=CAESkgEBxCJF14j7ijWJ2mqI3AEJ0-IM9iAKd28qUyvzRAxwhCwVrNBVXo7SV3BXKXHpPqeHGQ8n5__5_ewY89Opb2ss-0XD_ufDcKzvJ9W3ZaJnG9j77c0LbDf7rD3PzC_-ReGNpbOn3E_aLSEZp51lBYyOLutRILYcg1Qq1Gpr84c4Dsh4xxixDP040sixsmP3D8Bf2w",
+                    "source": "Frontiers"
+                },
+                {
+                    "title": "Meningioma | HemOnc.org - A Hematology Oncology Wiki",
+                    "snippet": "EANO guidelines for the diagnosis and treatment of meningiomas link to EuroPMC abstract. International Stereotactic Radiosurgery Society ...",
+                    "url": "https://www.google.com/goto?url=CAESXwHEIkXXMhJ1MYQ8dDs9fNlY1Jfof6lmH1OG3ldPR2Z_Xrviux3fBjXN-BoUyFPYp3ROI0eB9YTLe4WEl5HMz3lxHnrZH4UiQFeuynbD7abp3lriVCryPPCr2LOPqedi",
+                    "source": "HemOnc.org"
+                },
+                {
+                    "title": "Clinical Practice Decisions in the Treatment of Meningiomas",
+                    "snippet": "Review key factors that should be used to determine the most appropriate treatment of meningioma. Recognize clinical scenarios when adjuvant ...",
+                    "url": "https://www.google.com/goto?url=CAESYgHEIkXXwgBpdhiMCJjtmNDRsoaIYcciXIjwW29st5_PtGEagK6FI9dogTCkqKhi2BE5bsYCo-XYjhJZvDvMErx1j2tlCLjCCANTQA_HNd4eJsG__l3DuhfI-YnvjmKpG37X",
+                    "source": "NCCN Continuing Education |"
+                },
+                {
+                    "title": "Guidelines to the treatment of meningioma | Request PDF",
+                    "snippet": "Treatment: To date, surgical resection is the mainstay of meningioma therapy. The completeness of the resection is the single most important prognostic factor ...",
+                    "url": "https://www.google.com/goto?url=CAESlwEBxCJF12mFUuIKPEM92faZYXx9xu6sJChPcx6WsYdVO-YEATUHNbRMlnUJpLwny9idcOwnLnbusnrfHUq82Uadoov1d4yC5pJhOf88Bi0bJC45UpiwPx8_VIhA88YEfY6m4oib2Eh2nWnuAGs4Gcj_gDGs8Rmi76ZEeHSNocDnxDrFesnZH8KqATxNaYOsJtYnyUIryk2l",
+                    "source": "ResearchGate"
+                }
+            ],
+            "facilities": [
+                {
+                    "name": "RHL Renova Cancer Centre | Cancer Hospital in Jaipur",
+                    "rating": 4.9,
+                    "address": "RHL Renova Cancer Centre, Hospital Rd, opp. Jaipuria Hospital, Kailash Puri Colony, Milap Nagar, Jaipur, Rajasthan 302018, India",
+                    "phone": "+91 141 350 6177",
+                    "link": "http://www.renovahospitals.com/"
+                },
+                {
+                    "name": "Bhagwan Mahaveer Cancer Hospital & Research Centre",
+                    "rating": 4.7,
+                    "address": "Jawahar Lal Nehru Marg, Bajaj Nagar, Jaipur, Rajasthan 302017, India",
+                    "phone": "+91 84400 49999",
+                    "link": "http://www.bmchrc.org/"
+                },
+                {
+                    "name": "UM Cancer Hospital Jaipur",
+                    "rating": 4.8,
+                    "address": "UM Cancer Hospital, VKI Road No. 2, Main, Sikar Rd, Jaipur, Rajasthan 302039, India",
+                    "phone": "+91 70233 22618",
+                    "link": "https://www.umcancerhospital.com/"
+                },
+                {
+                    "name": "HCG Cancer Hospital - (Mansarovar, Jaipur)",
+                    "rating": 4.8,
+                    "address": "Shipra Path, Mansarovar Sector 5, Mansarovar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302020, India",
+                    "phone": "+91 80 4293 0898",
+                    "link": "https://hcghospitals.com/our-centres/hcg-cancer-hospital-jaipur?utm_source=gmb&utm_medium=organic&utm_campaign=hcg-cancer-hospital-jaipur"
+                },
+                {
+                    "name": "Priyush Neuro & Super Speciality Hospital",
+                    "rating": 4.5,
+                    "address": "2/154, B2 Bypass Rd, SFS Manasarovar, Hans Vihar, Mansarovar, Jaipur, Rajasthan 302020, India",
+                    "phone": "+91 86900 99711",
+                    "link": "https://priyushhospital.com/"
+                },
+                {
+                    "name": "Manipal Hospital",
+                    "rating": 4.9,
+                    "address": "Sikar Rd, Sector 2, Sector 5, Vidyadhar Nagar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302039, India",
+                    "phone": "+91 91166 56540",
+                    "link": "https://www.manipalhospitals.com/jaipur/?utm_source=Organic&utm_medium=GMB&utm_campaign=website-click"
+                },
+                {
+                    "name": "Dr. N.C Poonia - Neuro Care Hospital & Research Centre Pvt. Ltd. - Neurosurgeon in Jaipur",
+                    "rating": 4.5,
+                    "address": "1/611, Sector 2, Sector-1, Vidyadhar Nagar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302039, India",
+                    "phone": "+91 141 223 6712",
+                    "link": "http://www.neurocarehospital.com/"
+                },
+                {
+                    "name": "Mahatma Gandhi Hospital",
+                    "rating": 4.0,
+                    "address": "RIICO Institutional Area, Mahatma Gandhi Rd, Ricco Industrial Area, Sitapura, Jaipur, Rajasthan 302022, India",
+                    "phone": "+91 141 277 1777",
+                    "link": "https://www.mgmch.org/"
+                },
+                {
+                    "name": "Dr. Prashant Kumbhaj - Leading Oncologist in Jaipur | Kumbhaj Cancer Care",
+                    "rating": 5.0,
+                    "address": "184/8, Rana Sanga Marg, near State Cancer Hospital and RUHS hospital, Sector 18, Pratap Nagar, Jaipur, Rajasthan 302033, India",
+                    "phone": "+91 78694 09560",
+                    "link": "http://drprashantkumbhaj.com/"
+                },
+                {
+                    "name": "Advanced Neurology & Super Specialty Hospital",
+                    "rating": 4.3,
+                    "address": "\u092c\u094d\u0930\u0947\u0928 \u091f\u0949\u0935\u0930, D-357, Gaurav Tower Marg, near Gaurav Tower, D-Block, Malviya Nagar, Jaipur, Rajasthan 302017, India",
+                    "phone": "+91 141 272 4258",
+                    "link": "https://www.thebraintower.com/"
+                },
+                {
+                    "name": "Dr Umesh Khandelwal",
+                    "rating": 4.9,
+                    "address": "UM Cancer Hospital, VKI Road No. 2, Main, Sikar Rd, Jaipur, Rajasthan 302039, India",
+                    "phone": "+91 97845 22618",
+                    "link": "https://www.umcancerhospital.com/"
+                },
+                {
+                    "name": "Eternal Multispeciality Hospital",
+                    "rating": 4.7,
+                    "address": "3A, Jagatpura Rd, near Jawahar Circle, Chainpura, Malviya Nagar, Jaipur, Rajasthan 302017, India",
+                    "phone": "+91 95491 58888",
+                    "link": "https://www.eternalhospital.com/"
+                },
+                {
+                    "name": "Dr. Mukesh Choudhary - MD, DM (Medical Oncology), Cancer & Blood Diseases Specialist, Best Cancer Doctor In Jaipur",
+                    "rating": 5.0,
+                    "address": "UM Cancer Hospital, VKI Road No. 2, Main, Sikar Rd, Jaipur, Rajasthan 302039, India",
+                    "phone": "+91 70233 22618",
+                    "link": "https://www.umcancerhospital.com/"
+                },
+                {
+                    "name": "Dr Manish Chomal",
+                    "rating": 5.0,
+                    "address": "55, 200, Rajat Path, Ward 27, Mansarovar Sector 5, Mansarovar, Jaipur, Rajasthan 302020, India",
+                    "phone": "+91 87400 34567",
+                    "link": "http://www.drmanishchomal.com/"
+                },
+                {
+                    "name": "Bhagwan Mahaveer Cancer Hospital & Research Centre Blood Bank",
+                    "rating": 3.5,
+                    "address": "Bhagwan Mahavir Cancer Hospital & Research Centre, Jawahar Lal Nehru Marg, Bajaj Nagar, Jaipur, Rajasthan 302017, India",
+                    "phone": "+91 141 270 0107",
+                    "link": "http://www.bmchrc.org/"
+                },
+                {
+                    "name": "Brain Tower",
+                    "rating": 4.3,
+                    "address": "D-357, Sector 10 Rd, D-Block, Sector 4, Malviya Nagar, Jaipur, Rajasthan 302017, India",
+                    "phone": "+91 141 272 4258",
+                    "link": "https://www.thebraintower.com/"
+                },
+                {
+                    "name": "JNU Main Campus (University, Hospital & Medical College)",
+                    "rating": 3.3,
+                    "address": "Agra - Jaipur Rd, near New RTO Office, Jagatpura, Jaipur, Rajasthan 302017, India",
+                    "phone": "+91 141 311 9000",
+                    "link": null
+                },
+                {
+                    "name": "RHL - Rajasthan Hospital | \u0906\u0930 \u090f\u091a \u090f\u0932 - \u0930\u093e\u091c\u0938\u094d\u0925\u093e\u0928 \u0939\u0949\u0938\u094d\u092a\u093f\u091f\u0932",
+                    "rating": 4.5,
+                    "address": "Jawahar Lal Nehru Marg, opp. Mahavir Jaipuria Rajasthan Hospital, Jai Jawan Colony, Milap Nagar, Jaipur, Rajasthan 302018, India",
+                    "phone": "+91 141 272 0020",
+                    "link": "http://www.rajasthanhospital.in/"
+                },
+                {
+                    "name": "Monilek Hospital & Research Centre",
+                    "rating": 4.2,
+                    "address": "4/369, MONILEK HOSPITAL & RESEARCH CENTRE, 4LA17, Goner, Sector 4, Jawahar Nagar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302004, India",
+                    "phone": "+91 72210 00123",
+                    "link": "https://www.monilekhospital.com/"
+                },
+                {
+                    "name": "Eternal Hospital Sanganer",
+                    "rating": 4.7,
+                    "address": "Eternal hospital, Sanganer, Jaipur, Rajasthan 302029, India",
+                    "phone": "+91 72310 44444",
+                    "link": "https://www.eternalhospital.com/sanganer"
+                }
+            ],
+            "queries_executed": [
+                "Meningioma tumor standard of care guidelines PubMed",
+                "Meningioma tumor novel therapeutics clinical trials",
+                "tertiary neuro-oncology center hospital near Jaipur"
+            ],
+            "source_mode": "live_serpapi",
+            "timestamp": "2026-11-15T19:32:28.955629+00:00"
+        },
+        "probabilities": {
+            "glioma": 0.00012018404231639579,
+            "meningioma": 0.9996939897537231,
+            "notumor": 0.000137086768518202,
+            "pituitary": 4.869155236519873e-05
+        },
+        "accession_id": "ACC-20261115-D2BB25",
+        "region": "Jaipur"
+    },
+    {
+        "timestamp": "2026-11-16T01:02:50.433594",
+        "filename": "images.jpg",
+        "prediction": "meningioma",
+        "confidence": 0.9996939897537231,
+        "processing_time_ms": 620.06,
+        "heatmap_filename": "0eb843c1b6b9456ea127de1e581d8de8.png",
+        "agent_research": {
+            "status": "escalation_recommended",
+            "tumor_class": "Meningioma",
+            "confidence": 0.9997,
+            "patient_city": "Jaipur",
+            "region": "Jaipur",
+            "escalation_required": true,
+            "clinical_summary": "Presumptive Meningioma detected with 100.0% confidence. Specialized surgical oncology consultation in Jaipur advised to evaluate anatomical relationship to dural sinuses and optic structures. Treatment options depend on tumor volume and mass effect, ranging from stereotactic radiosurgery to microsurgical resection.",
+            "articles": [
+                {
+                    "title": "EANO Guideline on Diagnosis and Management of Meningiomas",
+                    "snippet": "Standard multimodal recommendations emphasizing Simpson Grade I/II surgical resection, fractionated stereotactic radiotherapy for Grade 2/3 atypical variants, and DNA methylation profiling.",
+                    "url": "https://pubmed.ncbi.nlm.nih.gov/34370845/",
+                    "source": "European Association of Neuro-Oncology / The Lancet Oncology"
+                },
+                {
+                    "title": "Stereotactic Radiosurgery (SRS) vs Surgical Decompression in Skull-Base Meningiomas",
+                    "snippet": "Prospective cohort analysis indicating >94% 5-year local control rates using Gamma Knife radiosurgery for symptomatic cavernous sinus and sphenoid wing meningiomas without new neurological deficits.",
+                    "url": "https://pubmed.ncbi.nlm.nih.gov/32890638/",
+                    "source": "Journal of Neurosurgery"
+                },
+                {
+                    "title": "Articles",
+                    "snippet": "Meningiomas account for approximately one third of all primary intracranial tumors. Arising from the cells of the arachnoid mater, these neoplasms are found ...",
+                    "url": "https://www.google.com/goto?url=CAESkgEBxCJF14j7ijWJ2mqI3AEJ0-IM9iAKd28qUyvzRAxwhCwVrNBVXo7SV3BXKXHpPqeHGQ8n5__5_ewY89Opb2ss-0XD_ufDcKzvJ9W3ZaJnG9j77c0LbDf7rD3PzC_-ReGNpbOn3E_aLSEZp51lBYyOLutRILYcg1Qq1Gpr84c4Dsh4xxixDP040sixsmP3D8Bf2w",
+                    "source": "Frontiers"
+                },
+                {
+                    "title": "Meningioma | HemOnc.org - A Hematology Oncology Wiki",
+                    "snippet": "EANO guidelines for the diagnosis and treatment of meningiomas link to EuroPMC abstract. International Stereotactic Radiosurgery Society ...",
+                    "url": "https://www.google.com/goto?url=CAESXwHEIkXXMhJ1MYQ8dDs9fNlY1Jfof6lmH1OG3ldPR2Z_Xrviux3fBjXN-BoUyFPYp3ROI0eB9YTLe4WEl5HMz3lxHnrZH4UiQFeuynbD7abp3lriVCryPPCr2LOPqedi",
+                    "source": "HemOnc.org"
+                },
+                {
+                    "title": "Clinical Practice Decisions in the Treatment of Meningiomas",
+                    "snippet": "Review key factors that should be used to determine the most appropriate treatment of meningioma. Recognize clinical scenarios when adjuvant ...",
+                    "url": "https://www.google.com/goto?url=CAESYgHEIkXXwgBpdhiMCJjtmNDRsoaIYcciXIjwW29st5_PtGEagK6FI9dogTCkqKhi2BE5bsYCo-XYjhJZvDvMErx1j2tlCLjCCANTQA_HNd4eJsG__l3DuhfI-YnvjmKpG37X",
+                    "source": "NCCN Continuing Education |"
+                },
+                {
+                    "title": "Guidelines to the treatment of meningioma | Request PDF",
+                    "snippet": "Treatment: To date, surgical resection is the mainstay of meningioma therapy. The completeness of the resection is the single most important prognostic factor ...",
+                    "url": "https://www.google.com/goto?url=CAESlwEBxCJF12mFUuIKPEM92faZYXx9xu6sJChPcx6WsYdVO-YEATUHNbRMlnUJpLwny9idcOwnLnbusnrfHUq82Uadoov1d4yC5pJhOf88Bi0bJC45UpiwPx8_VIhA88YEfY6m4oib2Eh2nWnuAGs4Gcj_gDGs8Rmi76ZEeHSNocDnxDrFesnZH8KqATxNaYOsJtYnyUIryk2l",
+                    "source": "ResearchGate"
+                }
+            ],
+            "facilities": [
+                {
+                    "name": "RHL Renova Cancer Centre | Cancer Hospital in Jaipur",
+                    "rating": 4.9,
+                    "address": "RHL Renova Cancer Centre, Hospital Rd, opp. Jaipuria Hospital, Kailash Puri Colony, Milap Nagar, Jaipur, Rajasthan 302018, India",
+                    "phone": "+91 141 350 6177",
+                    "link": "http://www.renovahospitals.com/"
+                },
+                {
+                    "name": "Bhagwan Mahaveer Cancer Hospital & Research Centre",
+                    "rating": 4.7,
+                    "address": "Jawahar Lal Nehru Marg, Bajaj Nagar, Jaipur, Rajasthan 302017, India",
+                    "phone": "+91 84400 49999",
+                    "link": "http://www.bmchrc.org/"
+                },
+                {
+                    "name": "UM Cancer Hospital Jaipur",
+                    "rating": 4.8,
+                    "address": "UM Cancer Hospital, VKI Road No. 2, Main, Sikar Rd, Jaipur, Rajasthan 302039, India",
+                    "phone": "+91 70233 22618",
+                    "link": "https://www.umcancerhospital.com/"
+                },
+                {
+                    "name": "HCG Cancer Hospital - (Mansarovar, Jaipur)",
+                    "rating": 4.8,
+                    "address": "Shipra Path, Mansarovar Sector 5, Mansarovar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302020, India",
+                    "phone": "+91 80 4293 0898",
+                    "link": "https://hcghospitals.com/our-centres/hcg-cancer-hospital-jaipur?utm_source=gmb&utm_medium=organic&utm_campaign=hcg-cancer-hospital-jaipur"
+                },
+                {
+                    "name": "Priyush Neuro & Super Speciality Hospital",
+                    "rating": 4.5,
+                    "address": "2/154, B2 Bypass Rd, SFS Manasarovar, Hans Vihar, Mansarovar, Jaipur, Rajasthan 302020, India",
+                    "phone": "+91 86900 99711",
+                    "link": "https://priyushhospital.com/"
+                },
+                {
+                    "name": "Manipal Hospital",
+                    "rating": 4.9,
+                    "address": "Sikar Rd, Sector 2, Sector 5, Vidyadhar Nagar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302039, India",
+                    "phone": "+91 91166 56540",
+                    "link": "https://www.manipalhospitals.com/jaipur/?utm_source=Organic&utm_medium=GMB&utm_campaign=website-click"
+                },
+                {
+                    "name": "Dr. N.C Poonia - Neuro Care Hospital & Research Centre Pvt. Ltd. - Neurosurgeon in Jaipur",
+                    "rating": 4.5,
+                    "address": "1/611, Sector 2, Sector-1, Vidyadhar Nagar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302039, India",
+                    "phone": "+91 141 223 6712",
+                    "link": "http://www.neurocarehospital.com/"
+                },
+                {
+                    "name": "Mahatma Gandhi Hospital",
+                    "rating": 4.0,
+                    "address": "RIICO Institutional Area, Mahatma Gandhi Rd, Ricco Industrial Area, Sitapura, Jaipur, Rajasthan 302022, India",
+                    "phone": "+91 141 277 1777",
+                    "link": "https://www.mgmch.org/"
+                },
+                {
+                    "name": "Dr. Prashant Kumbhaj - Leading Oncologist in Jaipur | Kumbhaj Cancer Care",
+                    "rating": 5.0,
+                    "address": "184/8, Rana Sanga Marg, near State Cancer Hospital and RUHS hospital, Sector 18, Pratap Nagar, Jaipur, Rajasthan 302033, India",
+                    "phone": "+91 78694 09560",
+                    "link": "http://drprashantkumbhaj.com/"
+                },
+                {
+                    "name": "Advanced Neurology & Super Specialty Hospital",
+                    "rating": 4.3,
+                    "address": "\u092c\u094d\u0930\u0947\u0928 \u091f\u0949\u0935\u0930, D-357, Gaurav Tower Marg, near Gaurav Tower, D-Block, Malviya Nagar, Jaipur, Rajasthan 302017, India",
+                    "phone": "+91 141 272 4258",
+                    "link": "https://www.thebraintower.com/"
+                },
+                {
+                    "name": "Dr Umesh Khandelwal",
+                    "rating": 4.9,
+                    "address": "UM Cancer Hospital, VKI Road No. 2, Main, Sikar Rd, Jaipur, Rajasthan 302039, India",
+                    "phone": "+91 97845 22618",
+                    "link": "https://www.umcancerhospital.com/"
+                },
+                {
+                    "name": "Eternal Multispeciality Hospital",
+                    "rating": 4.7,
+                    "address": "3A, Jagatpura Rd, near Jawahar Circle, Chainpura, Malviya Nagar, Jaipur, Rajasthan 302017, India",
+                    "phone": "+91 95491 58888",
+                    "link": "https://www.eternalhospital.com/"
+                },
+                {
+                    "name": "Dr. Mukesh Choudhary - MD, DM (Medical Oncology), Cancer & Blood Diseases Specialist, Best Cancer Doctor In Jaipur",
+                    "rating": 5.0,
+                    "address": "UM Cancer Hospital, VKI Road No. 2, Main, Sikar Rd, Jaipur, Rajasthan 302039, India",
+                    "phone": "+91 70233 22618",
+                    "link": "https://www.umcancerhospital.com/"
+                },
+                {
+                    "name": "Dr Manish Chomal",
+                    "rating": 5.0,
+                    "address": "55, 200, Rajat Path, Ward 27, Mansarovar Sector 5, Mansarovar, Jaipur, Rajasthan 302020, India",
+                    "phone": "+91 87400 34567",
+                    "link": "http://www.drmanishchomal.com/"
+                },
+                {
+                    "name": "Bhagwan Mahaveer Cancer Hospital & Research Centre Blood Bank",
+                    "rating": 3.5,
+                    "address": "Bhagwan Mahavir Cancer Hospital & Research Centre, Jawahar Lal Nehru Marg, Bajaj Nagar, Jaipur, Rajasthan 302017, India",
+                    "phone": "+91 141 270 0107",
+                    "link": "http://www.bmchrc.org/"
+                },
+                {
+                    "name": "Brain Tower",
+                    "rating": 4.3,
+                    "address": "D-357, Sector 10 Rd, D-Block, Sector 4, Malviya Nagar, Jaipur, Rajasthan 302017, India",
+                    "phone": "+91 141 272 4258",
+                    "link": "https://www.thebraintower.com/"
+                },
+                {
+                    "name": "JNU Main Campus (University, Hospital & Medical College)",
+                    "rating": 3.3,
+                    "address": "Agra - Jaipur Rd, near New RTO Office, Jagatpura, Jaipur, Rajasthan 302017, India",
+                    "phone": "+91 141 311 9000",
+                    "link": null
+                },
+                {
+                    "name": "RHL - Rajasthan Hospital | \u0906\u0930 \u090f\u091a \u090f\u0932 - \u0930\u093e\u091c\u0938\u094d\u0925\u093e\u0928 \u0939\u0949\u0938\u094d\u092a\u093f\u091f\u0932",
+                    "rating": 4.5,
+                    "address": "Jawahar Lal Nehru Marg, opp. Mahavir Jaipuria Rajasthan Hospital, Jai Jawan Colony, Milap Nagar, Jaipur, Rajasthan 302018, India",
+                    "phone": "+91 141 272 0020",
+                    "link": "http://www.rajasthanhospital.in/"
+                },
+                {
+                    "name": "Monilek Hospital & Research Centre",
+                    "rating": 4.2,
+                    "address": "4/369, MONILEK HOSPITAL & RESEARCH CENTRE, 4LA17, Goner, Sector 4, Jawahar Nagar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302004, India",
+                    "phone": "+91 72210 00123",
+                    "link": "https://www.monilekhospital.com/"
+                },
+                {
+                    "name": "Eternal Hospital Sanganer",
+                    "rating": 4.7,
+                    "address": "Eternal hospital, Sanganer, Jaipur, Rajasthan 302029, India",
+                    "phone": "+91 72310 44444",
+                    "link": "https://www.eternalhospital.com/sanganer"
+                }
+            ],
+            "queries_executed": [
+                "Meningioma tumor standard of care guidelines PubMed",
+                "Meningioma tumor novel therapeutics clinical trials",
+                "tertiary neuro-oncology center hospital near Jaipur"
+            ],
+            "source_mode": "live_serpapi",
+            "timestamp": "2026-11-15T19:32:45.139912+00:00"
+        },
+        "probabilities": {
+            "glioma": 0.00012018404231639579,
+            "meningioma": 0.9996939897537231,
+            "notumor": 0.000137086768518202,
+            "pituitary": 4.869155236519873e-05
+        },
+        "accession_id": "ACC-20261115-158A97",
+        "region": "Jaipur"
     }
 ]

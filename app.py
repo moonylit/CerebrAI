@@ -37,11 +37,10 @@ gradcam = GradCAM(model)
 
 st.set_page_config(
     page_title="Brain Tumour MRI Classifier",
-    page_icon="🧠",
     layout="wide",
 )
 
-st.title("🧠 Brain Tumour MRI Classifier")
+st.title("Brain Tumour MRI Classifier")
 
 st.write(
     "Upload an MRI image to classify the tumour."
@@ -178,19 +177,19 @@ if uploaded_file is not None:
         if confidence >= 0.90:
 
             st.success(
-                "🟢 High Confidence"
+                "High Confidence"
             )
 
         elif confidence >= 0.70:
 
             st.warning(
-                "🟡 Medium Confidence"
+                "Medium Confidence"
             )
 
         else:
 
             st.error(
-                "🔴 Low Confidence"
+                "Low Confidence"
             )
 
     st.divider()
