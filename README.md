@@ -21,8 +21,6 @@
 **Coursework:** B.Tech Information Technology (3rd Year, VI Semester)  
 **Project Category:** Coursework Project-Based Learning (PBL)  
 **Institution:** Manipal University Jaipur, Dehmi Kalan, Jaipur, Rajasthan 303007  
-**Roll / Registration Number:** `[Insert Roll / Registration No: 2293xxxxx]`  
-**Project Supervisor / Faculty Mentor:** `[Insert Faculty Mentor / Department Guide]`  
 
 </div>
 
