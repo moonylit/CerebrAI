@@ -1,26 +1,23 @@
-from tensorflow.keras.models import load_model
+"""Re-evaluate an installed model on an existing validation split."""
 
-from src.config import (
-    TRAIN_DIR,
-    VALIDATION_DIR,
-    MODEL_PATH,
-)
+from tensorflow import keras
 
-from src.classification.dataset import load_datasets
+from src.classification.dataset import preprocess
 from src.classification.evaluator import Evaluator
+from src.config import BATCH_SIZE, IMAGE_SIZE, MODEL_PATH, VALIDATION_DIR
 
 
-train_dataset, validation_dataset = load_datasets(
-    TRAIN_DIR,
-    VALIDATION_DIR,
-)
+def main():
+    dataset = keras.utils.image_dataset_from_directory(
+        VALIDATION_DIR,
+        shuffle=False,
+        class_names=["glioma", "meningioma", "notumor", "pituitary"],
+        image_size=IMAGE_SIZE,
+        batch_size=BATCH_SIZE,
+    )
+    model = keras.models.load_model(MODEL_PATH, compile=False)
+    Evaluator(model).evaluate(dataset.map(preprocess))
 
-model = load_model(
-    MODEL_PATH,
-)
 
-evaluator = Evaluator(model)
-
-evaluator.evaluate(
-    validation_dataset,
-)
+if __name__ == "__main__":
+    main()
