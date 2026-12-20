@@ -62,22 +62,19 @@ export default function EvaluationCard({
   const [loading, setLoading] = useState(!incomingMetrics || !incomingPlots);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchEvaluationData = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const [metricsData, plotsData] = await Promise.all([
-        getEvaluation(),
-        getEvaluationPlots(),
-      ]);
-      setMetrics(metricsData);
-      setPlots(plotsData);
-    } catch (err) {
-      console.error("Failed to load evaluation data:", err);
-      setError(formatApiError(err));
-    } finally {
-      setLoading(false);
-    }
+  const fetchEvaluationData = useCallback(() => {
+    return Promise.all([getEvaluation(), getEvaluationPlots()])
+      .then((data) => {
+        setError(null);
+        setMetrics(data[0]);
+        setPlots(data[1]);
+      })
+      .catch((err) => {
+        setError(formatApiError(err));
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }, []);
 
   useEffect(() => {
@@ -105,13 +102,13 @@ export default function EvaluationCard({
               Model Evaluation
             </h2>
             <p className="mt-3 text-base sm:text-lg text-[#0B1B3D]/70 max-w-4xl leading-relaxed font-medium">
-              Performance metrics and diagnostic curves evaluated on the validation dataset using the trained ResNet-50 network.
+              ResNet-50 validation metrics and curves. The bundled reference split contains 890 images also found in training.
             </p>
           </div>
 
           {error && (
             <button
-              onClick={fetchEvaluationData}
+              onClick={() => { setLoading(true); void fetchEvaluationData(); }}
               className="inline-flex items-center gap-2 self-start rounded-full border border-sky-200 bg-white px-6 py-3 text-sm font-bold text-[#0B1B3D] hover:bg-sky-50 shadow-sm transition cursor-pointer"
             >
               Retry Load

@@ -1,10 +1,9 @@
 import json
-from pathlib import Path
+from app.config import EVALUATION_DIR
 
 
-BASE_DIR = Path(__file__).resolve().parents[2]
-REPORT_PATH = BASE_DIR / "outputs" / "reports" / "metrics.json"
-EVALUATION_DATA_PATH = BASE_DIR / "outputs" / "reports" / "evaluation_data.json"
+REPORT_PATH = EVALUATION_DIR / "reports" / "metrics.json"
+EVALUATION_DATA_PATH = EVALUATION_DIR / "reports" / "evaluation_data.json"
 
 
 def load_metrics():

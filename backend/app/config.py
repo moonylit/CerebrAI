@@ -50,8 +50,12 @@ MAX_FILE_SIZE = 10 * 1024 * 1024  # 10 MB
 # Static Directories
 # -----------------------------
 
-HEATMAP_DIRECTORY = "heatmaps"
+HEATMAP_DIRECTORY = BASE_DIR / "backend" / "heatmaps"
 
-PLOTS_DIRECTORY = "../outputs/plots"
+# Keep plots and metrics from the same evaluation run.
+EVALUATION_DIR = BASE_DIR / "outputs"
+if not (EVALUATION_DIR / "reports" / "evaluation_data.json").is_file():
+    EVALUATION_DIR = BASE_DIR / "docs" / "evaluation"
+PLOTS_DIRECTORY = EVALUATION_DIR / "plots"
 
 LOG_LEVEL = "INFO"

@@ -144,3 +144,19 @@ def test_report_download_with_region_param(client):
     assert response.headers.get("content-type") == "application/pdf"
     assert response.content.startswith(b"%PDF")
 
+
+
+def test_missing_model_keeps_health_and_evaluation_available(client, monkeypatch, sample_mri_path):
+    from app import main
+
+    monkeypatch.setattr(main, "predictor", None)
+    assert client.get("/health").json()["model_loaded"] is False
+    assert client.get("/evaluation").status_code == 200
+    response = client.post("/predict", files={"file": ("input.jpg", sample_mri_path.read_bytes(), "image/jpeg")})
+    assert response.status_code == 503
+
+
+def test_zero_confidence_offline(client):
+    result = client.post("/agent-research", json={"tumor_class": "glioma", "confidence": 0}).json()
+    assert result["confidence"] == 0
+    assert result["source_mode"] == "curated_clinical_benchmark"

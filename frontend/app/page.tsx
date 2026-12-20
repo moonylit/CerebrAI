@@ -5,7 +5,7 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import UploadCard from "@/components/UploadCard";
 import HistoryCard from "@/components/HistoryCard";
-import PatientTrajectoryCard from "@/components/PatientTrajectoryCard";
+import PatientTrajectoryCard, { type CustomScanPoint } from "@/components/PatientTrajectoryCard";
 import EvaluationCard from "@/components/EvaluationCard";
 import Stats from "@/components/Stats";
 import Features from "@/components/Features";
@@ -18,8 +18,8 @@ export default function Home() {
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") {
-      setMetricsVisible(true);
-      return;
+      const id = requestAnimationFrame(() => setMetricsVisible(true));
+      return () => cancelAnimationFrame(id);
     }
 
     const observer = new IntersectionObserver(
@@ -37,11 +37,12 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
   const [region, setRegion] = useState("Jaipur");
   const [activeDemoPatient, setActiveDemoPatient] = useState("Eleanor Vance");
-  const [predictionResult, setPredictionResult] = useState<string | null>(null);
-  const [gradCamUrl, setGradCamUrl] = useState<string | null>(null);
-  const [customScans, setCustomScans] = useState<any[]>([]);
+  const [predictionResult, setPredictionResult] = useState<string>();
+  const [gradCamUrl, setGradCamUrl] = useState<string>();
+  const [customScans, setCustomScans] = useState<CustomScanPoint[]>([]);
   const [patientDirectory, setPatientDirectory] = useState([
     { id: "demo1", name: "Eleanor Vance", condition: "Glioblastoma" },
     { id: "demo2", name: "Marcus Brody", condition: "Meningioma" },
@@ -93,6 +94,7 @@ export default function Home() {
       const customEvent = e as CustomEvent<{ prediction?: string }>;
       if (customEvent.detail?.prediction) {
         setPredictionResult(customEvent.detail.prediction);
+        setRefreshTrigger((value) => value + 1);
       }
     };
     window.addEventListener("new-prediction", handleNewPrediction);
@@ -164,13 +166,13 @@ export default function Home() {
             >
               <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FFE600]/20 border border-[#FFE600] text-[#0B1B3D] text-xs sm:text-sm font-bold tracking-wider uppercase mb-4 shadow-sm">
                 <span className="w-2 h-2 rounded-full bg-[#FFE600]" />
-                Validated Benchmark Metrics
+                Internal validation
               </div>
               <h3 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#0B1B3D] tracking-tight">
                 Model Performance Metrics
               </h3>
               <p className="text-base sm:text-lg text-[#0B1B3D]/70 max-w-3xl mx-auto mt-3">
-                Empirical test evaluation metrics computed over the clinical holdout neuro-imaging partition.
+                Internal results only. Of 2,090 validation images, 890 also appear in the training split.
               </p>
             </div>
 
@@ -195,7 +197,7 @@ export default function Home() {
                   98.15%
                 </span>
                 <span className="text-xs text-slate-300 font-medium mt-1">
-                  Macro Weighted
+                  Macro average
                 </span>
               </div>
 
@@ -207,7 +209,7 @@ export default function Home() {
                   98.16%
                 </span>
                 <span className="text-xs text-[#0B1B3D]/60 font-medium mt-1">
-                  True Positive Rate
+                  Macro average
                 </span>
               </div>
 
@@ -219,7 +221,7 @@ export default function Home() {
                   98.16%
                 </span>
                 <span className="text-xs text-[#0B1B3D]/70 font-medium mt-1">
-                  Positive Predictive
+                  Macro average
                 </span>
               </div>
             </div>
@@ -227,7 +229,7 @@ export default function Home() {
 
           {/* Real Live Database Statistics Component */}
           <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 lg:px-16">
-            <Stats />
+            <Stats refreshTrigger={refreshTrigger} />
           </div>
         </section>
 
@@ -284,7 +286,7 @@ export default function Home() {
                 handleDragLeave={handleDragLeave}
                 handleDrop={handleDrop}
               />
-              <HistoryCard />
+              <HistoryCard refreshTrigger={refreshTrigger} />
             </div>
           </details>
         </section>
@@ -338,7 +340,7 @@ export default function Home() {
                     Primary Vision Engine
                   </h3>
                   <p className="text-sm sm:text-base text-[#0B1B3D]/80 leading-relaxed">
-                    Raw MRI scans undergo OpenCV contour-based skull-stripping before processing through a fine-tuned ResNet-50 v2 convolutional network.
+                    The API resizes RGB images to 224 by 224 pixels and applies ResNet preprocessing before classification.
                   </p>
                 </div>
                 <div className="px-5 py-3 bg-[#F4F9FF] rounded-2xl border-2 border-sky-200 text-sm sm:text-base font-bold text-[#0B1B3D] shrink-0 shadow-sm">

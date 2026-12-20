@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useSyncExternalStore, useMemo } from "react";
 import {
   LineChart,
   Line,
@@ -12,7 +12,6 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import {
-  Activity,
   TrendingUp,
   ShieldAlert,
 } from "lucide-react";
@@ -162,6 +161,8 @@ interface Props {
   handleDrop?: (e: React.DragEvent, inputId: string, setDragging: React.Dispatch<React.SetStateAction<boolean>>) => void;
 }
 
+const subscribe = () => () => {};
+
 export default function PatientTrajectoryCard({
   activePatient,
   activeDemoPatient: activeDemoPatientProp,
@@ -170,19 +171,16 @@ export default function PatientTrajectoryCard({
   gradCamUrl,
   customScans: propCustomScans,
   setCustomScans: propSetCustomScans,
-  patientDirectory: propPatientDirectory,
   setPatientDirectory: propSetPatientDirectory,
   isDraggingEHR: propIsDraggingEHR,
   setIsDraggingEHR: propSetIsDraggingEHR,
   handleDragOver: propHandleDragOver,
   handleDragLeave: propHandleDragLeave,
-  handleDrop: propHandleDrop,
 }: Props) {
-  const [localPatientDirectory, setLocalPatientDirectory] = useState<Array<{ id: string; name: string; condition: string }>>([
+  const [, setLocalPatientDirectory] = useState<Array<{ id: string; name: string; condition: string }>>([
     { id: 'demo1', name: 'Eleanor Vance', condition: 'Glioblastoma' },
     { id: 'demo2', name: 'Marcus Brody', condition: 'Meningioma' }
   ]);
-  const patientDirectory = propPatientDirectory !== undefined ? propPatientDirectory : localPatientDirectory;
   const setPatientDirectory = propSetPatientDirectory || setLocalPatientDirectory;
 
   const [localIsDraggingEHR, setLocalIsDraggingEHR] = useState(false);
@@ -201,27 +199,9 @@ export default function PatientTrajectoryCard({
     setDragging(false);
   };
 
-  const defaultHandleDrop = (e: React.DragEvent, inputId: string, setDragging: React.Dispatch<React.SetStateAction<boolean>>) => {
-    e.preventDefault();
-    e.stopPropagation();
-    setDragging(false);
-    
-    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      const fileInput = document.getElementById(inputId) as HTMLInputElement;
-      if (fileInput) {
-        const dataTransfer = new DataTransfer();
-        dataTransfer.items.add(e.dataTransfer.files[0]);
-        fileInput.files = dataTransfer.files;
-        fileInput.dispatchEvent(new Event('change', { bubbles: true }));
-      }
-    }
-  };
-
   const handleDragOver = propHandleDragOver || defaultHandleDragOver;
   const handleDragLeave = propHandleDragLeave || defaultHandleDragLeave;
-  const handleDrop = propHandleDrop || defaultHandleDrop;
-
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
   const [customPatientName, setCustomPatientName] = useState("");
   const [internalCustomScans, setInternalCustomScans] = useState<CustomScanPoint[]>([]);
 
@@ -266,10 +246,6 @@ export default function PatientTrajectoryCard({
     }, 600);
   };
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   const [localActiveDemoPatient, setLocalActiveDemoPatient] = useState(
     activeDemoPatientProp || activePatient || "Eleanor Vance"
   );
@@ -288,13 +264,6 @@ export default function PatientTrajectoryCard({
   const {
     trajectoryData,
     currentArea,
-    baselineArea,
-    projectedArea,
-    growthRatePct,
-    projectedGrowthPct,
-    mrn,
-    diagnosis,
-    stage,
     anchorDate,
   } = patientData;
 
@@ -304,6 +273,10 @@ export default function PatientTrajectoryCard({
 
   return (
     <div className="w-full text-slate-100">
+      <p className="mb-4 text-sm font-semibold text-slate-700">
+        Simulation only. Scan areas and forecasts are generated examples, including for uploaded images.
+        This chart does not measure changes in a tumour.
+      </p>
       {/* Card Header */}
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-6 border-b border-sky-400/20 mb-6">
         <div className="w-full">

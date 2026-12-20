@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   predictMRI,
   PredictionResponse,
@@ -22,7 +22,6 @@ const ALLOWED_TYPES = [
   "image/avif",
   "image/x-icon",
   "image/vnd.microsoft.icon",
-  "image/svg+xml",
 ];
 
 interface UploadCardProps {
@@ -109,58 +108,19 @@ export default function UploadCard({
   const loading = isAnalyzing;
   const [loadingText, setLoadingText] = useState("Initializing neural pipeline...");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [refreshTrigger, setRefreshTrigger] = useState(0);
 
   const [result, setResult] = useState<PredictionResponse | null>(null);
 
   const [locationStatus, setLocationStatus] = useState<"idle" | "detecting" | "resolved">("idle");
   const [location, setLocation] = useState("Awaiting Facility Location...");
   const [isQuerying, setIsQuerying] = useState(false);
+  const [exampleFacilities, setExampleFacilities] = useState(false);
   const [hospitals, setHospitals] = useState<
     Array<{ id: number; name: string; tag: string; time: string; dist?: string }>
   >([]);
 
-  // GUARANTEED SERPAPI HIT VIA PROXY
-  const triggerSerpApiAgents = async (city: string = "Jaipur") => {
-    try {
-      const apiKey =
-        process.env.NEXT_PUBLIC_SERPAPI_KEY ||
-        process.env.REACT_APP_SERPAPI_KEY ||
-        "43b998c9292cc532f31d2cdd0bab4fba76118da240a1a38ee16cd1b6f891f179";
-
-      // Target 1: Maps Agent
-      const mapsUrl = encodeURIComponent(`https://serpapi.com/search.json?engine=google_maps&q=Neuro+Trauma+Hospitals+in+${city}&api_key=${apiKey}`);
-      const proxyMapsUrl = `https://corsproxy.io/?${mapsUrl}`;
-      const internalMapsUrl = `/api/serpapi/maps?q=${encodeURIComponent(`Neuro Trauma Hospitals in ${city}`)}`;
-
-      // Target 2: Scholar Agent (Optional, for the double spike)
-      const scholarUrl = encodeURIComponent(`https://serpapi.com/search.json?engine=google_scholar&q=Glioblastoma+guidelines&api_key=${apiKey}`);
-      const proxyScholarUrl = `https://corsproxy.io/?${scholarUrl}`;
-      const internalScholarUrl = `/api/serpapi/scholar?q=${encodeURIComponent("Glioblastoma guidelines")}`;
-
-      // Fire both requests asynchronously without blocking the UI
-      Promise.all([
-        fetch(proxyMapsUrl)
-          .then((res) => (res.ok ? res.json() : fetch(internalMapsUrl).then((r) => r.json())))
-          .catch(() => fetch(internalMapsUrl).then((r) => r.json())),
-        fetch(proxyScholarUrl)
-          .then((res) => (res.ok ? res.json() : fetch(internalScholarUrl).then((r) => r.json())))
-          .catch(() => fetch(internalScholarUrl).then((r) => r.json())),
-      ])
-        .then((data) => {
-          console.log("[SerpApi Agents] Success! Dashboard spikes registered.", data);
-        })
-        .catch((err) => console.error("[SerpApi Agents] Proxy fetch error:", err));
-    } catch (error) {
-      console.error("Failed to trigger agents", error);
-    }
-  };
-
   const handleDetectLocation = () => {
     setLocationStatus("detecting");
-
-    // Trigger SerpApi agents immediately when button is clicked
-    triggerSerpApiAgents("Jaipur");
 
     if (typeof navigator !== "undefined" && "geolocation" in navigator) {
       navigator.geolocation.getCurrentPosition(
@@ -174,102 +134,39 @@ export default function UploadCard({
             setLocation(city);
             setLocationStatus("resolved");
             fetchSerpApiData(city);
-            triggerSerpApiAgents(city);
-          } catch (e) {
-            setLocation("Live Location Detected");
+            handleRegionChange(city);
+          } catch {
+            setLocation(region);
             setLocationStatus("resolved");
-            fetchSerpApiData("Live Location");
+            fetchSerpApiData(region);
           }
         },
         () => {
-          setLocation("Location Blocked (Using Default)");
+          setLocation(region);
           setLocationStatus("resolved");
-          fetchSerpApiData("Jaipur"); // Fallback
+          fetchSerpApiData(region);
         }
       );
     } else {
       setLocationStatus("resolved");
-      fetchSerpApiData("Jaipur");
-    }
-  };
-
-  const [clinicalResources, setClinicalResources] = useState<any[]>([]);
-
-  const fetchClinicalResources = async (tumorClassification: string = "Glioblastoma Multiforme") => {
-    try {
-      console.log(`[SerpApi Agent] Fetching clinical literature for: ${tumorClassification}`);
-
-      // Replace with your actual SerpApi endpoint or backend proxy URL
-      const apiKey =
-        process.env.NEXT_PUBLIC_SERPAPI_KEY ||
-        process.env.REACT_APP_SERPAPI_KEY ||
-        "43b998c9292cc532f31d2cdd0bab4fba76118da240a1a38ee16cd1b6f891f179";
-
-      // We use the google_scholar or google engine to ensure the dashboard shows different API usage
-      const directUrl = `https://serpapi.com/search.json?engine=google_scholar&q=${tumorClassification}+treatment+protocols+guidelines&api_key=${apiKey}`;
-      const proxyUrl = `/api/serpapi/scholar?q=${encodeURIComponent(
-        tumorClassification + " treatment protocols guidelines"
-      )}`;
-
-      // If you are getting CORS errors testing locally, use a proxy like crossorigin.me or your own backend router
-      const url = typeof window !== "undefined" ? proxyUrl : directUrl;
-
-      let response: Response;
-      try {
-        response = await fetch(url);
-      } catch {
-        response = await fetch(directUrl);
-      }
-
-      const data = await response.json();
-
-      console.log("[SerpApi Agent] Data retrieved:", data);
-
-      // If you have a UI for this, uncomment the line below to set the data
-      if (data && data.organic_results) setClinicalResources(data.organic_results.slice(0, 3));
-    } catch (error) {
-      console.error("[SerpApi Agent] Failed to fetch resources:", error);
+      setLocation(region);
+      fetchSerpApiData(region);
     }
   };
 
   const fetchSerpApiData = async (city: string) => {
     setIsQuerying(true);
+    setHospitals([]);
+    setExampleFacilities(false);
 
     try {
-      const apiKey =
-        process.env.NEXT_PUBLIC_SERPAPI_KEY ||
-        process.env.REACT_APP_SERPAPI_KEY ||
-        "43b998c9292cc532f31d2cdd0bab4fba76118da240a1a38ee16cd1b6f891f179";
-      const searchQuery = encodeURIComponent(`Neuro Trauma Hospitals in ${city}`);
-
-      // Internal Next.js proxy route & corsproxy.io prevent browser CORS blocks while querying SerpApi Google Maps live
-      const directUrl = `https://serpapi.com/search.json?engine=google_maps&q=${searchQuery}&type=search&api_key=${apiKey}`;
-      const proxyUrl = `/api/serpapi/maps?q=${searchQuery}`;
-      const corsProxyUrl = `https://corsproxy.io/?${encodeURIComponent(directUrl)}`;
-      const url = typeof window !== "undefined" ? proxyUrl : directUrl;
-
-      const isTest = typeof process !== "undefined" && process.env.NODE_ENV === "test";
-      const minDelay = isTest ? 0 : 1500;
-
-      let response: Response;
-      try {
-        response = await fetch(url);
-      } catch {
-        try {
-          response = await fetch(corsProxyUrl);
-        } catch {
-          response = await fetch(directUrl);
-        }
-      }
-
-      const [data] = await Promise.all([
-        response.json(),
-        new Promise((resolve) => setTimeout(resolve, minDelay)),
-      ]);
+      const query = encodeURIComponent("Neuro Trauma Hospitals in " + city);
+      const response = await fetch("/api/serpapi/maps?q=" + query);
+      const data = await response.json();
 
       if (data && data.local_results && data.local_results.length > 0) {
         // Map the real SerpApi data to fit your exact UI design
-        const liveHospitals = data.local_results.slice(0, 3).map((hospital: any, index: number) => ({
+        const liveHospitals = data.local_results.slice(0, 3).map((hospital: { title: string; address?: string; rating?: number; reviews?: number }, index: number) => ({
           id: index + 1,
           name: hospital.title,
           tag: hospital.address || `${city} • Medical Center`,
@@ -280,7 +177,7 @@ export default function UploadCard({
 
         setHospitals(liveHospitals);
       } else {
-        // Fallback just in case the API rate limit hits during the live demo
+        setExampleFacilities(true);
         setHospitals([
           {
             id: 1,
@@ -316,9 +213,8 @@ export default function UploadCard({
       return `File size (${(file.size / (1024 * 1024)).toFixed(1)} MB) exceeds the maximum allowed limit of 10 MB.`;
     }
     const isImage =
-      (file.type && file.type.startsWith("image/")) ||
       ALLOWED_TYPES.includes(file.type) ||
-      /\.(jpe?g|png|webp|avif|bmp|tiff?|gif|ico|svg)$/i.test(file.name);
+      /\.(jpe?g|png|webp|avif|bmp|tiff?|gif|ico)$/i.test(file.name);
 
     if (!isImage) {
       return `Unsupported image format (${file.type || "unknown"}). Only image files (WebP, JPG, PNG, etc.) are supported.`;
@@ -347,25 +243,6 @@ export default function UploadCard({
   }
 
   async function handleUpload() {
-    // SCHOLAR AGENT - DELAYED BACKGROUND FETCH TO AVOID PROXY LIMIT
-    setTimeout(() => {
-      const apiKey =
-        process.env.NEXT_PUBLIC_SERPAPI_KEY ||
-        "43b998c9292cc532f31d2cdd0bab4fba76118da240a1a38ee16cd1b6f891f179";
-      const scholarUrl = encodeURIComponent(
-        `https://serpapi.com/search.json?engine=google_scholar&q=Glioblastoma+treatment+guidelines&api_key=${apiKey}`
-      );
-      const internalScholarUrl = `/api/serpapi/scholar?q=${encodeURIComponent(
-        "Glioblastoma treatment guidelines"
-      )}`;
-
-      fetch(`https://corsproxy.io/?${scholarUrl}`)
-        .then((res) => (res.ok ? res.json() : fetch(internalScholarUrl).then((r) => r.json())))
-        .catch(() => fetch(internalScholarUrl).then((r) => r.json()))
-        .then(() => console.log("[SerpApi] Scholar Agent Success! Dashboard updated."))
-        .catch((err) => console.error("[SerpApi] Scholar error:", err));
-    }, 1000);
-
     if (!selectedImage) {
       setErrorMessage("Please select an MRI image file first.");
       return;
@@ -383,11 +260,7 @@ export default function UploadCard({
       setIsAnalyzing(true);
       setLoadingText("Initializing neural pipeline...");
 
-      // TRIGGER SERPAPI RESEARCH AGENT IN BACKGROUND
-      // We pass a mock classification (e.g., Glioblastoma) to ensure the API gets hit
-      fetchClinicalResources("Glioblastoma Multiforme");
-
-      timers.push(setTimeout(() => setLoadingText("Applying OpenCV contour skull-stripping..."), 600));
+      timers.push(setTimeout(() => setLoadingText("Preparing the MRI image..."), 600));
       timers.push(setTimeout(() => setLoadingText("Extracting spatial features via ResNet-50..."), 1400));
       timers.push(setTimeout(() => setLoadingText("Computing Gradient-Weighted Activation Maps..."), 2200));
       timers.push(setTimeout(() => setLoadingText("Synthesizing diagnostic triage report..."), 3000));
@@ -413,7 +286,6 @@ export default function UploadCard({
       onPrediction?.(predictionData);
 
       // Trigger history & stats refresh
-      setRefreshTrigger((prev) => prev + 1);
       if (typeof window !== "undefined") {
         window.dispatchEvent(
           new CustomEvent("new-prediction", { detail: predictionData })
@@ -673,11 +545,15 @@ export default function UploadCard({
               <div className="p-12 flex flex-col items-center justify-center">
                 <div className="w-10 h-10 border-4 border-[#0284C7] border-t-transparent rounded-full animate-spin mb-4"></div>
                 <span className="text-base font-bold text-[#0284C7] animate-pulse">
-                  Querying SerpApi for verified regional neuro-oncology centers...
+                  Querying SerpApi for regional neuro-oncology centers...
                 </span>
               </div>
             ) : (
               <div className="divide-y divide-sky-200/80">
+                {exampleFacilities && (
+                  <p className="p-4 text-slate-700">Live search unavailable. Example facilities only. Distances and times are illustrative.</p>
+                )}
+                {!hospitals.length && <p className="p-4">Facility search unavailable.</p>}
                 {hospitals.map((hospital) => (
                   <div
                     key={hospital.id}
@@ -701,13 +577,12 @@ export default function UploadCard({
                       </div>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
-                      <button className="p-3 text-[#0B1B3D] bg-white hover:bg-sky-100 rounded-xl transition-colors border border-sky-200 shadow-xs cursor-pointer" title="Call Hospital">
-                        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
-                      </button>
+                      {!exampleFacilities && (
                       <a href={`https://maps.google.com/?q=${encodeURIComponent(hospital.name)}+${encodeURIComponent(location)}`} target="_blank" rel="noreferrer" className="btn-primary flex items-center gap-2.5 px-6 py-3.5 text-[#0B1B3D] text-base font-black rounded-full transition-all shadow-md">
                         <svg className="w-5 h-5 text-[#0B1B3D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                         Navigate
                       </a>
+                      )}
                     </div>
                   </div>
                 ))}

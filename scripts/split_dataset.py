@@ -2,6 +2,8 @@ from pathlib import Path
 import random
 import shutil
 
+from scripts.audit_split import digest
+
 RANDOM_SEED = 42
 TRAIN_RATIO = 0.8
 
@@ -53,7 +55,7 @@ def collect_images(dataset_path):
         if not split_path.exists():
             continue
 
-        for class_folder in split_path.iterdir():
+        for class_folder in sorted(split_path.iterdir()):
 
             if not class_folder.is_dir():
                 continue
@@ -63,7 +65,7 @@ def collect_images(dataset_path):
             if class_name is None:
                 continue
 
-            for image in class_folder.iterdir():
+            for image in sorted(class_folder.iterdir()):
 
                 if image.suffix.lower() in VALID_EXTENSIONS:
                     all_images[class_name].append(image)
@@ -72,9 +74,27 @@ def collect_images(dataset_path):
 collect_images(MASOUD)
 collect_images(SARTAJ)
 
-
 if OUTPUT.exists():
-    shutil.rmtree(OUTPUT)
+    raise SystemExit(f"Refusing to overwrite {OUTPUT}. Back up the existing split first.")
+
+# Retain one copy per digest. Exclude ambiguous images with conflicting labels.
+unique = {}
+conflicts = set()
+for label, images in all_images.items():
+    for image in images:
+        key = digest(image)
+        previous, _ = unique.setdefault(key, (label, image))
+        if previous != label:
+            conflicts.add(key)
+
+all_images = {label: [] for label in all_images}
+for key, (label, image) in unique.items():
+    if key not in conflicts:
+        all_images[label].append((key, image))
+
+print(f"Excluded {len(conflicts)} distinct images with conflicting labels.")
+if any(len(images) < 2 for images in all_images.values()):
+    raise SystemExit("Expected at least two images per class under Masoud or Sartaj.")
 
 TRAIN.mkdir(parents=True)
 VAL.mkdir(parents=True)
@@ -92,17 +112,9 @@ for class_name, images in all_images.items():
     train_images = images[:split_index]
     val_images = images[split_index:]
 
-    for image in train_images:
-        shutil.copy2(
-            image,
-            TRAIN / class_name / image.name,
-        )
-
-    for image in val_images:
-        shutil.copy2(
-            image,
-            VAL / class_name / image.name,
-        )
+    for folder, subset in ((TRAIN, train_images), (VAL, val_images)):
+        for key, image in subset:
+            shutil.copy2(image, folder / class_name / (key + image.suffix.lower()))
 
     print(
         f"{class_name}: "

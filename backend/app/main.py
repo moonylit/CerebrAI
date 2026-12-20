@@ -1,15 +1,3 @@
-from pathlib import Path
-import os
-import traceback
-from dotenv import load_dotenv
-
-# Explicit .env loading at the very top before any tools or routers are initialized
-_env_backend = Path(__file__).resolve().parent.parent / ".env"
-_env_root = Path(__file__).resolve().parents[2] / ".env"
-load_dotenv(_env_backend)
-load_dotenv(_env_root)
-load_dotenv()
-
 from datetime import datetime, timezone
 import uuid
 
@@ -48,6 +36,7 @@ import logging
 
 from app.config import (
     API_VERSION,
+    MODEL_PATH,
     FRONTEND_URL,
     ALLOWED_IMAGE_TYPES,
     MAX_FILE_SIZE,
@@ -57,28 +46,12 @@ from app.config import (
 )
 
 app = FastAPI(
-    title="Brain Tumour AI REST API & SerpApi Clinical Decision Support Agent",
-    description="""
-## Brain Tumour MRI Classification & Autonomous Oncology Research Agent
-
-A production-ready neuro-oncology REST API pairing a ResNet50 Transfer Learning
-perception model with an autonomous SerpApi Clinical Decision Support Agent
-(Track 01: AI Agents).
-
-### Features
-
-- Brain MRI classification (Glioma, Meningioma, Pituitary, No Tumour)
-- Grad-CAM explainability localization
-- Autonomous Oncology Research Agent via `serpapi-search-tools`
-  - Real-time PubMed / NCCN standard-of-care guidelines retrieval (`web_search`)
-  - Active clinical trials investigation (`web_search`)
-  - Tertiary neuro-oncology hospitals and surgical centers geolocation (`maps_search`)
-- Diagnostic PDF report generation with literature citations and hospital referrals
-- Prediction history & statistical telemetry
-- Model evaluation metrics and visual curves
-""",
+    title="CerebrAI | Brain MRI research prototype",
+    description="Image classification, activation maps and optional literature and facility search. For academic demonstrations only.",
     version=API_VERSION,
 )
+
+HEATMAP_DIRECTORY.mkdir(parents=True, exist_ok=True)
 
 app.mount(
     "/heatmaps",
@@ -108,7 +81,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-predictor = Predictor()
+predictor = Predictor() if MODEL_PATH.is_file() else None
 
 logging.basicConfig(
     level=getattr(logging, LOG_LEVEL),
@@ -128,9 +101,7 @@ logger.info("Brain Tumour AI backend and SerpApi Clinical Agent started successf
 def root():
 
     return {
-        "message": "Brain Tumour AI & SerpApi Clinical Decision Support Agent Backend is Running!",
-        "track": "Track 01 — AI Agents (SerpApi Hackathon)",
-        "agent_tools": ["serpapi-search-tools:web_search", "serpapi-search-tools:maps_search"],
+        "message": "Brain Tumour AI research API is running",
     }
 
 
@@ -142,8 +113,8 @@ def root():
 def health():
 
     return {
-        "status": "healthy",
-        "model_loaded": predictor.model is not None,
+        "status": "healthy" if predictor else "model_unavailable",
+        "model_loaded": predictor is not None and predictor.model is not None,
         "clinical_agent_ready": True,
     }
 
@@ -198,12 +169,6 @@ async def predict(
         or "Jaipur"
     )
 
-    logger.info(
-        "Prediction request received: %s | target_region: %s",
-        file.filename,
-        target_region,
-    )
-
     is_image = (
         (file.content_type and file.content_type.startswith("image/"))
         or file.content_type in ALLOWED_IMAGE_TYPES
@@ -228,7 +193,7 @@ async def predict(
             },
         )
 
-    image_bytes = await file.read()
+    image_bytes = await file.read(MAX_FILE_SIZE + 1)
 
     if not file.filename:
 
@@ -260,10 +225,7 @@ async def predict(
 
     if len(image_bytes) > MAX_FILE_SIZE:
 
-        logger.warning(
-            "Upload exceeded maximum size: %s",
-            file.filename,
-        )
+        logger.warning("Upload exceeded maximum size")
 
         raise HTTPException(
             status_code=413,
@@ -273,6 +235,9 @@ async def predict(
                 "max_size_mb": 10,
             },
         )
+
+    if predictor is None:
+        raise HTTPException(status_code=503, detail="Install models/resnet50_best.keras and restart the API.")
 
     try:
 
@@ -287,32 +252,12 @@ async def predict(
         )
 
     except Exception as error:
-
-        logger.exception(
-            "Prediction failed for file: %s",
-            file.filename,
-        )
-
+        logger.error("Prediction failed (%s)", type(error).__name__)
         raise HTTPException(
             status_code=500,
-            detail={
-                "error": "prediction_failed",
-                "message": "Failed to process the uploaded MRI image.",
-                "details": str(error),
-            },
-        )
+            detail={"error": "prediction_failed", "message": "Unable to process this image."},
+        ) from error
 
-    logger.info(
-        "Prediction successful | File=%s | Class=%s | Confidence=%.2f%% | Time=%d ms | Region=%s",
-        file.filename,
-        prediction,
-        confidence,
-        processing_time_ms,
-        target_region,
-    )
-
-    # Dispatch autonomous clinical oncology agent with dynamic target_region
-    print(f"DEBUG: Triggering autonomous clinical agent for class '{prediction}' in region '{target_region}'")
     agent_research = run_oncology_research_agent(
         tumor_class=prediction,
         confidence=confidence,
@@ -366,15 +311,9 @@ without requiring an image re-upload.
     include_in_schema=False,
 )
 def agent_research_endpoint(payload: AgentResearchRequest):
-    logger.info(
-        "On-demand clinical agent research requested for tumor_class=%s | region=%s",
-        payload.tumor_class,
-        payload.region,
-    )
-    print(f"DEBUG: On-demand agent research requested for tumor_class='{payload.tumor_class}' in region='{payload.region}'")
     research = run_oncology_research_agent(
         tumor_class=payload.tumor_class,
-        confidence=payload.confidence or 0.95,
+        confidence=payload.confidence,
         patient_city=payload.region,
     )
     return AgentResearchResponse(**research)

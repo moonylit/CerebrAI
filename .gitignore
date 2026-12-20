@@ -243,3 +243,22 @@ gradcam_output.txt
 # OS files
 .DS_Store
 Thumbs.db
+
+# Runtime data and local credentials
+.env.*
+!.env*.example
+prediction_history*.json
+heatmaps/
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+*.keras
+*.h5
+*.dcm
+*.nii*
+*.pdf
+*.mp4
+*.zip
+*.pem
+!docs/assets/walkthrough.mp4

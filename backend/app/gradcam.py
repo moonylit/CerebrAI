@@ -1,5 +1,4 @@
 import os
-os.environ["TF_USE_LEGACY_KERAS"] = "1"
 
 import uuid
 import io
@@ -159,6 +158,7 @@ class GradCAM:
                 channels=3,
             ).numpy()
 
+        original = cv2.cvtColor(original, cv2.COLOR_RGB2BGR)
         original = cv2.resize(
             original,
             IMAGE_SIZE,

@@ -137,7 +137,7 @@ export default function PdfReportTemplate({
           Quantitative Softmax Probabilities &amp; Risk Stratification
         </h3>
         <p className="text-xs text-slate-500 mb-4">
-          ResNet-50 v2 multi-class distribution calibrated against validation benchmarks.
+          ResNet-50 class scores for this image. Scores are uncalibrated.
         </p>
 
         <div className="overflow-hidden rounded-xl border border-slate-200 mt-6 mb-8 shadow-sm">

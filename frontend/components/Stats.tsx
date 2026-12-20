@@ -17,18 +17,18 @@ export default function Stats({ refreshTrigger }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchStats = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-      const data = await getStatistics();
-      setStats(data);
-    } catch (err) {
-      console.error("Failed to load statistics:", err);
-      setError(formatApiError(err));
-    } finally {
-      setLoading(false);
-    }
+  const fetchStats = useCallback(() => {
+    return getStatistics()
+      .then((data) => {
+        setError(null);
+        setStats(data);
+      })
+      .catch((err) => {
+        setError(formatApiError(err));
+      })
+      .finally(() => {
+        setLoading(false);
+      });
   }, []);
 
   useEffect(() => {
@@ -118,7 +118,7 @@ export default function Stats({ refreshTrigger }: Props) {
           </p>
           <p className="mt-2 text-base text-rose-300">{error}</p>
           <button
-            onClick={fetchStats}
+            onClick={() => { setLoading(true); void fetchStats(); }}
             className="mt-6 rounded-2xl border border-rose-500/60 bg-rose-900/60 px-8 py-4 text-base font-black text-rose-100 hover:bg-rose-800 shadow-md cursor-pointer"
           >
             Retry Connection

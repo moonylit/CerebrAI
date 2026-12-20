@@ -11,7 +11,6 @@ from __future__ import annotations
 import logging
 import os
 from pathlib import Path
-import traceback
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional
 from dotenv import load_dotenv
@@ -23,7 +22,6 @@ _env_backend = Path(__file__).resolve().parent.parent / ".env"
 _env_root = Path(__file__).resolve().parents[2] / ".env"
 load_dotenv(_env_backend)
 load_dotenv(_env_root)
-load_dotenv()
 
 from serpapi import GoogleSearch
 
@@ -237,11 +235,7 @@ def execute_serpapi_query(
     Zero caching: unconditionally calls SerpApi when an API key is present.
     """
     api_key = os.getenv("SERPAPI_API_KEY") or os.getenv("SERPAPI_KEY")
-    print(f"DEBUG: Dispatching SerpApi query with key: {bool(api_key)}")
-    print(f"DEBUG: Query string: {query}")
-
     if not api_key:
-        print("WARNING: SERPAPI_API_KEY is not set. Live SerpApi query skipped.")
         return {}
 
     params: Dict[str, Any] = {
@@ -257,12 +251,9 @@ def execute_serpapi_query(
     try:
         search = GoogleSearch(params)
         results = search.get_dict()
-        if "error" in results:
-            print(f"DEBUG: SerpApi returned error: {results['error']}")
-        return results
-    except Exception as exc:
-        print(f"ERROR: SerpApi query failed for '{query}' with engine '{engine}': {exc}")
-        traceback.print_exc()
+        return {} if "error" in results else results
+    except Exception:
+        logger.warning("SerpApi request failed. Using local resources.")
         return {}
 
 
@@ -342,7 +333,6 @@ def run_oncology_research_agent(
     queries_executed: List[str] = []
     articles: List[Dict[str, str]] = []
     facilities: List[Dict[str, Any]] = []
-    source_mode = "live_serpapi"
 
     # Case 1: Normal / No Tumor
     if normalized == "notumor":
@@ -439,11 +429,12 @@ def run_oncology_research_agent(
         )
         facilities.extend(_parse_google_maps_results(res_maps_fallback))
 
+    live_facilities = bool(facilities)
+
     # Step 3: Fallback & Augmentation if network/API calls returned empty
     if not articles:
         curated_lit = CURATED_ONCOLOGY_LITERATURE.get(normalized, [])
         articles = list(curated_lit)
-        source_mode = "curated_clinical_benchmark"
 
     if not facilities:
         region_lower = target_region.lower()
@@ -455,16 +446,12 @@ def run_oncology_research_agent(
                 break
         
         if not matched:
-            facilities = [
-                {
-                    "name": f"Regional Specialized Neuro-Oncology Referral Hub ({target_region})",
-                    "rating": 4.7,
-                    "address": f"District Tertiary Medical Complex, {target_region}",
-                    "phone": "+91 1800 200 4567",
-                    "link": "https://www.eano.eu",
-                },
-                *NATIONAL_APEX_CENTERS[:2],
-            ]
+            facilities = list(NATIONAL_APEX_CENTERS[:2])
+
+    source_mode = (
+        "hybrid_augmented" if deduped_articles or live_facilities
+        else "curated_clinical_benchmark"
+    )
 
     # Step 4: Clinical Guidance Synthesis
     summary_map = {

@@ -1,71 +1,32 @@
-# CerebrAI — Next.js Clinical Frontend Dashboard
+# CerebrAI dashboard
 
-Academic Project-Based Learning (PBL) submission for 3rd-year B.Tech Information Technology coursework at Manipal University Jaipur.
+Use Node.js 24. Follow the [API setup](../README.md#run-locally) first. From this directory run
 
----
-
-## Overview
-
-The CerebrAI frontend is an enterprise-grade clinical decision-support interface engineered using **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS**. It communicates with the FastAPI neural inference backend to provide real-time MRI anomaly classification, Grad-CAM anatomical explainability overlays, longitudinal patient tracking, and automated geospatial tertiary referral routing.
-
----
-
-## Getting Started
-
-### 1. Configure Backend API URL
-Copy `.env.local.example` to `.env.local`:
-
-```bash
-cp .env.local.example .env.local
+```sh
+npm ci
+npm run dev -- --hostname 127.0.0.1
 ```
 
-Ensure `NEXT_PUBLIC_API_URL` points to the active FastAPI backend service:
-```env
-NEXT_PUBLIC_API_URL=http://127.0.0.1:8000
-```
+Open [the local dashboard](http://127.0.0.1:3000). The evaluation panel works without model weights. To enable predictions, [install the checkpoint](../README.md#install-the-model) and restart FastAPI.
 
-### 2. Run Development Server
+## Configuration
 
-```bash
-npm install --legacy-peer-deps
-npm run dev
-```
+Copy [the example](.env.local.example) to `.env.local` for local overrides. Restart Next.js after changes.
 
-Navigate to [http://localhost:3000](http://localhost:3000) in your browser.
+| Variable | Scope | Purpose |
+| --- | --- | --- |
+| `NEXT_PUBLIC_API_URL` | Browser | API base URL, defaults to `http://127.0.0.1:8000` |
+| `SERPAPI_API_KEY` | Server only | Optional map search. Live requests can consume quota |
 
----
+The map route returns a limited set of facility fields. The browser performs reverse geocoding when location permission is granted. The API handles class-specific research separately. See [privacy and storage](../README.md#optional-search-and-local-storage).
 
-## Build for Production
+## Validation
 
-```bash
-npm run build
-npm run start
-```
-
----
-
-## Core Modules & Features
-
-- **MRI Ingestion & Inference:** Diagnostic upload interface supporting axial brain MRI scans (WebP, JPG, PNG, up to 10MB) with client-side validation.
-- **Explainable AI (Grad-CAM) Visualizer:** Synchronized dual-viewer overlay highlighting localized anatomical salience regions.
-- **Autonomous Decision Agent:** Evidence synthesis coupling diagnostic findings with PubMed clinical standard-of-care guidelines and regional tertiary neurotrauma transfer routing.
-- **Model Evaluation Suite:** Segmented tabs for inspecting Confusion Matrix, Multi-Class ROC Curves, and Precision-Recall metrics.
-- **Patient History & Longitudinal Trajectory:** Longitudinal tumor tracking across patient accession records with filtering and sorting.
-- **Audit-Ready PDF Dossier:** Client-side and server-rendered generation of comprehensive clinical transfer dossiers.
-
----
-
-## Automated Testing Suite
-
-Built with [Vitest](https://vitest.dev/), [React Testing Library](https://testing-library.com/), and [jsdom](https://github.com/jsdom/jsdom).
-
-```bash
-# Run all tests once
+```sh
+npm run lint
+npx tsc --noEmit
 npm test
-
-# Run tests in CI mode
-npm run test:run
-
-# Run tests in watch mode
-npm run test:watch
+npm run build
 ```
+
+Vitest uses jsdom and Testing Library. The production build fetches Geist font assets from Google Fonts.

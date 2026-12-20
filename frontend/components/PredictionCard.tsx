@@ -159,7 +159,7 @@ export default function PredictionCard({
             <Cpu className="h-5 w-5 text-yellow-400" />
           </div>
           <p className="mt-4 text-lg sm:text-xl font-mono font-black text-white">
-            ResNet-50 v2
+            ResNet-50
           </p>
         </div>
 
