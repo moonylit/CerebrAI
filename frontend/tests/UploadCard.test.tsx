@@ -264,6 +264,9 @@ describe("UploadCard Component", () => {
     );
 
     expect(screen.getByText(/Jaipur • Neurology Specialization/i)).toBeInTheDocument();
+    expect(screen.getByText(/Example facilities only/i)).toBeInTheDocument();
+    expect(global.fetch).toHaveBeenCalledTimes(2);
+    expect(global.fetch).toHaveBeenLastCalledWith("/api/serpapi/maps?q=Neuro%20Trauma%20Hospitals%20in%20Jaipur");
 
     // Cleanup
     Object.defineProperty(navigator, "geolocation", {

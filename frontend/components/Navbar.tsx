@@ -6,6 +6,8 @@ import { checkBackendHealth } from "@/lib/api";
 export default function Navbar() {
   const [isBackendOnline, setIsBackendOnline] = useState<boolean | null>(null);
 
+  const [missingModel, setMissingModel] = useState(false);
+
   useEffect(() => {
     let isMounted = true;
 
@@ -13,7 +15,8 @@ export default function Navbar() {
       try {
         const res = await checkBackendHealth();
         if (isMounted) {
-          setIsBackendOnline(res?.status === "healthy");
+          setMissingModel(res?.status === "model_unavailable");
+          setIsBackendOnline(res?.status === "healthy" || res?.status === "model_unavailable");
         }
       } catch {
         if (isMounted) {
@@ -70,7 +73,7 @@ export default function Navbar() {
           {isBackendOnline !== false ? (
             <span className="px-4 py-1.5 bg-white/95 border border-emerald-500/20 text-emerald-800 text-xs sm:text-sm font-bold rounded-full flex items-center gap-2 font-mono shadow-sm">
               <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span>API Online</span>
+              <span>{missingModel ? "Model unavailable" : "API Online"}</span>
             </span>
           ) : (
             <span className="px-4 py-1.5 bg-white/95 border border-rose-500/20 text-rose-800 text-xs sm:text-sm font-bold rounded-full flex items-center gap-2 font-mono shadow-sm">

@@ -20,13 +20,12 @@ if (typeof window !== "undefined") {
     class MockDataTransfer {
       items = {
         add: (file: File) => {
-          (this.files as any) = [file];
+          this.files = [file];
         },
       };
       files: File[] = [];
     }
-    (window as any).DataTransfer = MockDataTransfer;
-    (global as any).DataTransfer = MockDataTransfer;
+    vi.stubGlobal("DataTransfer", MockDataTransfer);
   }
 
   const originalFilesDescriptor = Object.getOwnPropertyDescriptor(
@@ -35,30 +34,29 @@ if (typeof window !== "undefined") {
   );
   Object.defineProperty(HTMLInputElement.prototype, "files", {
     get() {
-      return (this as any)._mockFiles !== undefined
-        ? (this as any)._mockFiles
+      return this._mockFiles !== undefined
+        ? this._mockFiles
         : originalFilesDescriptor?.get
         ? originalFilesDescriptor.get.call(this)
         : null;
     },
     set(val) {
-      (this as any)._mockFiles = val;
+      this._mockFiles = val;
     },
     configurable: true,
   });
 
   // Polyfill IntersectionObserver for scroll-triggered animation tests
-  if (typeof (window as any).IntersectionObserver === "undefined") {
+  if (typeof window.IntersectionObserver === "undefined") {
     class MockIntersectionObserver {
       observe = vi.fn();
       unobserve = vi.fn();
       disconnect = vi.fn();
-      constructor(callback: any) {
+      constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
         callback([{ isIntersecting: true }]);
       }
     }
-    (window as any).IntersectionObserver = MockIntersectionObserver;
-    (global as any).IntersectionObserver = MockIntersectionObserver;
+    vi.stubGlobal("IntersectionObserver", MockIntersectionObserver);
   }
 }
 

@@ -16,7 +16,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  Star,
   Zap,
 } from "lucide-react";
 
@@ -117,6 +116,13 @@ export default function ClinicalAgentCard({
         </p>
       </div>
 
+      {research.source_mode && (
+        <p className="mb-4 text-sm text-slate-300">
+          {research.source_mode === "curated_clinical_benchmark" || research.source_mode === "baseline_guidance"
+            ? "Offline examples. Facility listings may be outside the selected region."
+            : "Search results may include curated examples."} Verify sources and facility details independently.
+        </p>
+      )}
       {/* Clinical Guidance / Decision Support Summary */}
       <div
         className={`mb-6 rounded-xl border p-5 text-sm leading-relaxed ${

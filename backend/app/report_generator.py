@@ -9,7 +9,7 @@ import html
 import hashlib
 from datetime import datetime, timezone, timedelta
 from io import BytesIO
-from pathlib import Path
+from app.config import HEATMAP_DIRECTORY
 from typing import Any, Dict, Optional
 
 from reportlab.lib import colors
@@ -300,15 +300,9 @@ def generate_diagnostic_dossier(
     elements.append(Paragraph("<b>Radiological Localization Plates</b>", section_header_style))
 
     # Search for image assets in standard directories
-    heatmaps_dir = Path(__file__).resolve().parents[1] / "heatmaps"
+    heatmaps_dir = HEATMAP_DIRECTORY
     heatmap_path = heatmaps_dir / heatmap_filename
     raw_path = heatmaps_dir / f"raw_{heatmap_filename}"
-
-    if not heatmap_path.exists():
-        fallback_dir = Path("heatmaps")
-        if (fallback_dir / heatmap_filename).exists():
-            heatmap_path = fallback_dir / heatmap_filename
-            raw_path = fallback_dir / f"raw_{heatmap_filename}"
 
     img_size = 2.6 * inch
 
@@ -542,7 +536,7 @@ def generate_diagnostic_dossier(
     elements.append(Spacer(1, 2))
     elements.append(Paragraph(
         f"<b>Digital Verification Hash:</b> <code>SHA256:{doc_hash[:40]}...</code> &bull; "
-        f"<b>Model:</b> ResNet-50 v2 / Grad-CAM / SerpApi Agent &bull; <b>Validation Accuracy:</b> {metrics.get('accuracy', 0.95)*100:.2f}%",
+        f"<b>Model:</b> ResNet-50 / Grad-CAM / SerpApi Agent &bull; <b>Internal validation (possible overlap):</b> {metrics['accuracy']*100:.2f}%",
         disclaimer_style,
     ))
 

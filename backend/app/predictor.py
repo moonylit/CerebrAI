@@ -1,6 +1,3 @@
-import os
-os.environ["TF_USE_LEGACY_KERAS"] = "1"
-
 import time
 import io
 from PIL import Image
@@ -22,7 +19,7 @@ class Predictor:
     def __init__(self):
 
         self.model = tf.keras.models.load_model(
-            MODEL_PATH,
+            MODEL_PATH, compile=False,
         )
 
         self.gradcam = GradCAM(

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import {
   HistoryItem,
   HistoryQueryParams,
@@ -28,7 +28,7 @@ export default function HistoryCard({
   refreshTrigger,
 }: Props) {
   const [history, setHistory] = useState<HistoryItem[]>(initialHistory || []);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   // Filter and pagination state
@@ -37,30 +37,26 @@ export default function HistoryCard({
   const [limit, setLimit] = useState<number | undefined>(10);
   const [selectedHeatmap, setSelectedHeatmap] = useState<string | null>(null);
 
-  const fetchHistoryData = useCallback(async () => {
-    try {
-      setLoading(true);
-      setError(null);
-
-      const params: HistoryQueryParams = {
-        sort: sortOrder,
-      };
-
-      if (selectedClass) {
-        params.prediction = selectedClass;
-      }
-      if (limit && limit > 0) {
-        params.limit = limit;
-      }
-
-      const data = await getHistory(params);
-      setHistory(data);
-    } catch (err) {
-      console.error("Failed to load history:", err);
-      setError(formatApiError(err));
-    } finally {
-      setLoading(false);
-    }
+  const request = useRef(0);
+  const fetchHistoryData = useCallback(() => {
+    const id = ++request.current;
+    const params: HistoryQueryParams = { sort: sortOrder };
+    if (selectedClass) params.prediction = selectedClass;
+    if (limit && limit > 0) params.limit = limit;
+    return getHistory(params)
+      .then((data) => {
+        if (id !== request.current) return;
+        setError(null);
+        setHistory(data);
+      })
+      .catch((err) => {
+        if (id !== request.current) return;
+        setError(formatApiError(err));
+      })
+      .finally(() => {
+        if (id !== request.current) return;
+        setLoading(false);
+      });
   }, [selectedClass, sortOrder, limit]);
 
   useEffect(() => {
@@ -100,7 +96,7 @@ export default function HistoryCard({
         </div>
 
         <button
-          onClick={fetchHistoryData}
+          onClick={() => { setLoading(true); void fetchHistoryData(); }}
           disabled={loading}
           className="inline-flex items-center gap-2 self-start rounded-xl border border-sky-400/40 bg-sky-950/70 px-5 py-2.5 text-sm font-bold text-sky-200 hover:bg-yellow-400 hover:text-slate-950 hover:border-yellow-400 shadow-sm transition disabled:opacity-50 cursor-pointer"
         >
@@ -185,7 +181,7 @@ export default function HistoryCard({
           </p>
           <p className="mt-1 text-rose-200">{error}</p>
           <button
-            onClick={fetchHistoryData}
+            onClick={() => { setLoading(true); void fetchHistoryData(); }}
             className="mt-3 rounded-lg border border-rose-500/50 bg-rose-900/60 px-3.5 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-800 shadow-xs cursor-pointer"
           >
             Try Again
